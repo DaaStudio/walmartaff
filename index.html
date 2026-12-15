@@ -1,1 +1,1173 @@
-a
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>Affiliate Marketing</title>
+<style>
+  :root {
+    --bg: #0f172a; --bg2: #1e293b; --card: #16213a; --card2: #1e2c4a;
+    --text: #f1f5f9; --text-dim: #94a3b8; --brand: #2563eb; --brand2: #fbbf24;
+    --brand-soft: rgba(37,99,235,0.14); --blue: #3b82f6; --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.15); --shadow: rgba(0,0,0,0.5);
+    --header-bg: rgba(15,23,42,0.92); --modal-bg: #16213a; --success: #10b981;
+  }
+  [data-theme="light"] {
+    --bg: #f4f7fc; --bg2: #e6ecf6; --card: #ffffff; --card2: #f0f4fb;
+    --text: #0f172a; --text-dim: #5b6b84; --brand: #1d4ed8; --brand2: #b45309;
+    --brand-soft: rgba(29,78,216,0.09); --blue: #2563eb; --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.15); --shadow: rgba(0,0,0,0.10);
+    --header-bg: rgba(244,247,252,0.92); --modal-bg: #ffffff; --success: #059669;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); transition: background .35s ease, color .35s ease;
+    overflow-x:hidden; min-height:100vh; padding-bottom: 84px;
+  }
+  .bg-layer {
+    position: fixed; inset:0; z-index:-1; overflow:hidden;
+    background: radial-gradient(1200px 600px at 110% -10%, rgba(37,99,235,0.20), transparent 60%),
+                radial-gradient(900px 500px at -10% 110%, rgba(251,191,36,0.12), transparent 60%),
+                linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+  }
+  .bg-layer .grid {
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 80%); opacity:.6;
+  }
+  header {
+    position: sticky; top:0; z-index: 60; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: var(--header-bg); border-bottom: 1px solid var(--border);
+    padding: 12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .brand { display:flex; align-items:center; gap:10px; min-width:0; }
+  .brand-mark {
+    width:38px; height:38px; border-radius:12px; flex-shrink:0; display:grid; place-items:center; font-size:1.2rem;
+    background: linear-gradient(135deg, var(--brand), #60a5fa); box-shadow: 0 6px 18px rgba(37,99,235,0.4); color:#fff;
+  }
+  .brand-title { font-size:.95rem; font-weight:800; letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.15; }
+  .brand-title b { color: var(--brand2); }
+
+  .page { display:none; }
+  .page.active { display:block; animation: pageIn .3s ease; }
+  @keyframes pageIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+
+  .hero { position: relative; padding: 28px 18px 20px; max-width: 1100px; margin: 0 auto; text-align:center; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:7px; padding: 6px 13px; border-radius:999px;
+    background: var(--brand-soft); border:1px solid rgba(37,99,235,0.35);
+    color: var(--blue); font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; margin-bottom: 14px;
+  }
+  .hero-badge .dot { width:7px; height:7px; border-radius:50%; background: var(--brand2); box-shadow: 0 0 10px var(--brand2); animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  .hero h1 { font-size: clamp(1.55rem, 5vw, 2.5rem); font-weight: 900; letter-spacing:-0.035em; line-height:1.1; margin-bottom: 12px; }
+  .hero h1 .accent { background: linear-gradient(120deg, var(--blue), var(--brand2) 70%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color: var(--text-dim); font-size:.92rem; max-width: 560px; margin: 0 auto; line-height:1.6; }
+
+  .quick-strip {
+    max-width: 1100px; margin: 4px auto 0; padding: 0 14px 4px;
+    display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .quick-strip::-webkit-scrollbar { display:none; }
+  .quick-chip {
+    flex-shrink:0; display:flex; align-items:center; gap:8px;
+    padding: 11px 16px; border-radius:999px;
+    background: var(--card); border:1px solid var(--border); color: var(--text);
+    font-size:.82rem; font-weight:700; cursor:pointer; transition: all .2s ease;
+  }
+  .quick-chip:hover, .quick-chip:active { border-color: var(--brand); background: var(--brand-soft); color: var(--blue); transform: translateY(-2px); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 14px 40px; }
+  .sec-head { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin: 26px 4px 14px; }
+  .sec-title { display:flex; align-items:center; gap:10px; }
+  .sec-title .bar { width:5px; height:22px; border-radius:4px; background: linear-gradient(var(--brand), var(--brand2)); }
+  .sec-title h2 { font-size:1.12rem; font-weight:850; letter-spacing:-0.02em; }
+  .sec-count { font-size:.75rem; color: var(--text-dim); background: var(--card); border:1px solid var(--border); padding: 4px 10px; border-radius:999px; font-weight:700; }
+  .sec-actions { display:flex; gap:8px; }
+  .mini-btn {
+    padding: 7px 12px; border-radius:10px; border:1px solid var(--border); background: var(--card);
+    color: var(--text-dim); font-size:.72rem; font-weight:800; cursor:pointer; transition: all .18s ease;
+  }
+  .mini-btn:hover { color: var(--blue); border-color: var(--brand); }
+
+  .featured { display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media(min-width:640px) { .featured { grid-template-columns: repeat(4, 1fr); } }
+  .feat-card {
+    display:flex; flex-direction:column; gap:9px; padding: 16px 14px; border-radius: 14px;
+    background: linear-gradient(145deg, var(--card), var(--card2)); border:1px solid var(--border);
+    color: var(--text); position:relative; overflow:hidden; cursor:pointer; text-align:left;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .feat-card:hover { transform: translateY(-3px); border-color: rgba(37,99,235,0.55); box-shadow: 0 10px 26px var(--shadow); }
+  .feat-card:active { transform: scale(0.98); }
+  .feat-icon { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-size:1.35rem; background: var(--brand-soft); border:1px solid rgba(37,99,235,0.22); }
+  .feat-name { font-size:.84rem; font-weight:800; line-height:1.25; }
+  .feat-go { font-size:.7rem; font-weight:800; color: var(--brand2); display:flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:.05em; }
+
+  /* ===== AKORDEON ===== */
+  .acc-list { display:flex; flex-direction:column; gap:10px; }
+  .acc-item { border:1px solid var(--border); border-radius:16px; background: var(--card); overflow:hidden; transition: border-color .2s ease, box-shadow .2s ease; }
+  .acc-item.open { border-color: rgba(37,99,235,0.5); box-shadow: 0 10px 26px var(--shadow); }
+  .acc-head {
+    width:100%; display:flex; align-items:center; gap:12px; padding: 14px;
+    background:none; border:none; color: var(--text); cursor:pointer; text-align:left; min-width:0;
+    transition: background .2s ease;
+  }
+  .acc-head:hover { background: var(--card2); }
+  .acc-ico {
+    width:42px; height:42px; border-radius:12px; flex-shrink:0; display:grid; place-items:center; font-size:1.25rem;
+    background: linear-gradient(135deg, rgba(37,99,235,0.20), rgba(251,191,36,0.14)); border:1px solid var(--border);
+  }
+  .acc-body-wrap { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .acc-name { font-size:.9rem; font-weight:800; line-height:1.25; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .acc-sub { font-size:.7rem; font-weight:800; color: var(--brand2); text-transform:uppercase; letter-spacing:.05em; }
+  .acc-count { font-size:.72rem; font-weight:800; color: var(--text-dim); background: var(--card2); border:1px solid var(--border); padding: 3px 9px; border-radius:999px; flex-shrink:0; }
+  .acc-chevron { flex-shrink:0; font-size:.85rem; color: var(--text-dim); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+  .acc-item.open .acc-chevron { transform: rotate(180deg); color: var(--blue); }
+  .acc-panel { max-height:0; overflow:hidden; transition: max-height .35s cubic-bezier(.4,0,.2,1); }
+  .sub-link {
+    display:flex; align-items:center; gap:10px; padding: 12px 14px 12px 22px;
+    border-top:1px solid var(--border); color: var(--text); text-decoration:none;
+    font-size:.84rem; font-weight:650; transition: background .18s ease, color .18s ease;
+  }
+  .sub-link:hover, .sub-link:active { background: var(--card2); color: var(--blue); }
+  .sub-bullet { width:6px; height:6px; border-radius:50%; background: var(--brand); opacity:.55; flex-shrink:0; }
+  .sub-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sub-go { color: var(--brand2); font-size:.8rem; font-weight:900; flex-shrink:0; }
+  .sub-share {
+    width:30px; height:30px; border-radius:9px; flex-shrink:0; border:1px solid var(--border);
+    background: transparent; color: var(--text-dim); font-size:.85rem; display:grid; place-items:center; cursor:pointer; transition: all .18s ease;
+  }
+  .sub-share:hover { color: var(--blue); border-color: var(--brand); background: var(--brand-soft); }
+  .sub-share:active { transform: scale(0.85); }
+
+  .promo-wrap { margin-top: 20px; display:flex; flex-direction:column; gap: 14px; }
+  .promo-empty { text-align:center; padding: 56px 22px; background: var(--card); border:1px dashed var(--border-strong); border-radius: 20px; }
+  .promo-empty .pe-icon { font-size: 3.4rem; margin-bottom: 14px; display:inline-block; animation: bob 2.6s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+  .promo-empty h3 { font-size:1.12rem; margin-bottom:8px; }
+  .promo-empty p { color: var(--text-dim); font-size:.88rem; line-height:1.6; max-width: 400px; margin: 0 auto; }
+
+  .info-block { margin-bottom: 22px; }
+  .info-block:last-child { margin-bottom:0; }
+  .info-block-head { display:flex; align-items:center; gap:9px; font-size:1.02rem; font-weight:800; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+  .info-card { background: var(--card); border:1px solid var(--border); border-radius: 16px; padding: 18px; }
+  .info-card p { color: var(--text-dim); font-size:.9rem; line-height:1.7; margin-bottom: 10px; }
+  .info-card p:last-child { margin-bottom:0; }
+  .rate-card { text-align:center; }
+  .rate-card .sub { color: var(--text-dim); font-size:.87rem; margin-bottom: 16px; }
+  .stars { display:flex; justify-content:center; gap:10px; font-size:2.1rem; line-height:1; margin: 4px 0 18px; }
+  .stars .star { cursor:pointer; color: var(--text-dim); opacity:.4; transition: transform .15s ease, color .2s ease, opacity .2s ease; user-select:none; }
+  .stars .star.hovered, .stars .star.lit { color: var(--brand2); opacity:1; text-shadow: 0 0 18px rgba(251,191,36,0.6); }
+  .stars .star.hovered { transform: scale(1.18); }
+  .rate-btn { display:inline-flex; align-items:center; gap:8px; padding: 12px 24px; border-radius: 12px; background: linear-gradient(135deg, var(--brand), var(--blue)); color:#fff; font-weight:800; font-size:.88rem; border:none; cursor:pointer; box-shadow: 0 8px 24px rgba(37,99,235,0.35); transition: transform .15s ease; }
+  .rate-btn:active { transform: scale(0.95); }
+  .contact-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .contact-left { display:flex; align-items:center; gap:11px; min-width:0; flex:1 1 160px; }
+  .contact-ico { width:40px; height:40px; border-radius:11px; flex-shrink:0; background: linear-gradient(135deg, var(--brand), #6366f1); display:grid; place-items:center; font-size:1.05rem; color:#fff; }
+  .contact-mail { font-size:.86rem; font-weight:700; color: var(--text); text-decoration:none; word-break:break-all; }
+  .contact-mail:hover { color: var(--blue); }
+  .copy-btn { display:flex; align-items:center; gap:6px; padding: 9px 14px; border-radius:10px; border:1px solid var(--border); background: var(--card2); color: var(--text); font-size:.77rem; font-weight:750; cursor:pointer; transition: transform .15s ease, background .2s ease; }
+  .copy-btn:active { transform: scale(0.93); }
+  .copy-btn.copied { background: var(--success); color:#fff; border-color: var(--success); }
+  .warn-card { display:flex; gap:12px; align-items:flex-start; border:1px solid rgba(37,99,235,0.4); background: var(--brand-soft); border-radius: 14px; padding: 16px; }
+  .warn-ico { font-size:1.3rem; flex-shrink:0; animation: bob 2.6s ease-in-out infinite; }
+  .warn-card p { font-size:.87rem; line-height:1.6; }
+  .warn-card p b { color: var(--blue); }
+  .legal-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .legal-btn { flex:1; min-width:130px; padding: 14px; border-radius:12px; border:1px solid var(--border); background: var(--card); color: var(--text); font-weight:750; font-size:.84rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; transition: all .18s ease; }
+  .legal-btn:hover { background: var(--card2); border-color: var(--brand); color: var(--blue); }
+  .legal-btn:active { transform: scale(0.97); }
+
+  .bottom-nav {
+    position: fixed; bottom:0; left:0; right:0; z-index: 55; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    background: var(--header-bg); border-top: 1px solid var(--border);
+    display:flex; justify-content:space-around; align-items:center; padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  .nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding: 6px 2px; background:none; border:none; color: var(--text-dim); font-size:.62rem; font-weight:750; cursor:pointer; transition: color .2s ease, transform .15s ease; position:relative; }
+  .nav-btn .ni { font-size:1.2rem; line-height:1; }
+  .nav-btn.active { color: var(--blue); }
+  .nav-btn.active::before { content:""; position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:24px; height:3px; border-radius:4px; background: linear-gradient(90deg, var(--brand), var(--brand2)); }
+  .nav-btn:active { transform: scale(0.92); }
+
+  .modal-ov { position: fixed; inset:0; z-index: 100; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display:none; align-items:center; justify-content:center; padding: 14px; }
+  .modal-ov.open { display:flex; }
+  .modal { background: var(--modal-bg); border:1px solid var(--border); border-radius: 20px; max-width: 620px; width:100%; max-height: 86vh; display:flex; flex-direction:column; box-shadow: 0 30px 80px rgba(0,0,0,0.55); animation: modalIn .28s ease; }
+  @keyframes modalIn { from{transform:scale(0.94) translateY(16px); opacity:0;} to{transform:none; opacity:1;} }
+  .modal-head { display:flex; align-items:center; justify-content:space-between; padding: 16px 18px; border-bottom:1px solid var(--border); flex-shrink:0; }
+  .modal-head h2 { font-size:1.05rem; }
+  .modal-close { width:34px; height:34px; border-radius:10px; border:1px solid var(--border); background: var(--card); color: var(--text); font-size:1rem; cursor:pointer; display:grid; place-items:center; flex-shrink:0; }
+  .modal-close:active { transform: scale(0.9); }
+  .modal-body { padding: 18px; overflow-y:auto; font-size:.9rem; line-height:1.7; color: var(--text-dim); }
+  .modal-body h4 { color: var(--text); margin: 14px 0 6px; font-size:.92rem; }
+  .modal-body h4:first-child { margin-top:0; }
+  .modal-body p { margin-bottom: 10px; }
+  .modal-body strong { color: var(--text); }
+
+  .settings-block { margin-bottom: 22px; }
+  .settings-block:last-child { margin-bottom:0; }
+  .settings-lbl { font-size:.76rem; font-weight:800; color: var(--text-dim); text-transform:uppercase; letter-spacing:.07em; margin-bottom: 10px; }
+  .theme-row { display:flex; align-items:center; justify-content:space-between; background: var(--card); border:1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .theme-row span { font-size:.9rem; font-weight:750; }
+  .switch { position:relative; width:54px; height:30px; background: var(--card2); border:1px solid var(--border); border-radius:999px; cursor:pointer; transition: background .25s ease; flex-shrink:0; }
+  .switch::after { content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background: var(--brand2); transition: transform .25s cubic-bezier(.4,0,.2,1), background .25s ease; }
+  .switch.on { background: var(--blue); }
+  .switch.on::after { transform: translateX(24px); background:#fff; }
+  .lang-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .lang-btn { display:flex; align-items:center; gap:10px; padding: 12px 14px; border-radius:12px; border:1px solid var(--border); background: var(--card); color: var(--text); font-size:.85rem; font-weight:650; cursor:pointer; text-align:left; transition: all .18s ease; }
+  .lang-btn:active { transform: scale(0.96); }
+  .lang-btn.active { border-color: var(--brand); background: var(--brand-soft); color: var(--blue); font-weight:800; }
+  .lang-btn .flag { font-size:1.12rem; line-height:1; }
+
+  .toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--success); color:#fff; padding: 12px 22px; border-radius:12px; font-size:.85rem; font-weight:750; box-shadow: 0 10px 30px rgba(16,185,129,0.4); z-index: 200; opacity:0; transition: all .3s ease; pointer-events:none; max-width: 86vw; text-align:center; line-height:1.4; }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity:1; }
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius:10px; }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"><div class="grid"></div></div>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">🛍️</div>
+    <div class="brand-title">Affiliate <b>Marketing</b></div>
+  </div>
+</header>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">Global Marketplace</span></div>
+    <h1><span data-i18n="heroTitle1">Save Smarter,</span> <span class="accent" data-i18n="heroTitle2">Shop the Best</span></h1>
+    <p data-i18n="heroSub">Explore 25 departments and 300+ curated deals — all through our affiliate links in one place.</p>
+  </section>
+  <div class="quick-strip" id="quickStrip"></div>
+  <div class="container">
+    <div class="sec-head"><div class="sec-title"><span class="bar"></span><h2 data-i18n="featured">Featured</h2></div></div>
+    <div class="featured" id="featuredGrid"></div>
+    <div class="sec-head">
+      <div class="sec-title"><span class="bar"></span><h2 data-i18n="allCategories">All Departments</h2></div>
+      <div class="sec-actions">
+        <span class="sec-count" id="catCount"></span>
+        <button class="mini-btn" id="expandAllBtn" type="button" data-i18n="expandAll">Expand All</button>
+        <button class="mini-btn" id="collapseAllBtn" type="button" data-i18n="collapseAll">Collapse</button>
+      </div>
+    </div>
+    <div class="acc-list" id="accList"></div>
+  </div>
+</div>
+
+<div class="page" id="page-promo">
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">Global Marketplace</span></div>
+    <h1 data-i18n="promoTitle">Promo Codes</h1>
+    <p data-i18n="promoSub">Exclusive promo codes for Affiliate Marketing. Check back soon!</p>
+  </section>
+  <div class="container">
+    <div class="sec-head"><div class="sec-title"><span class="bar"></span><h2 data-i18n="promoActive">Active Promo Codes</h2></div></div>
+    <div class="promo-wrap" id="promoList"></div>
+  </div>
+</div>
+
+<div class="page" id="page-info">
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span><span data-i18n="heroBadge">Global Marketplace</span></div>
+    <h1 data-i18n="infoPageTitle">About & Info</h1>
+    <p data-i18n="infoPageSub">Learn more about the app and get in touch.</p>
+  </section>
+  <div class="container">
+    <div class="info-block">
+      <div class="info-block-head">📦 <span data-i18n="infoSectionTitle">App Purpose</span></div>
+      <div class="info-card">
+        <p data-i18n="infoText">This app gives you fast access to the best shopping deals through affiliate links. Our goal is to simplify discovery and bring the top offers together in one place.</p>
+        <p data-i18n="infoShareText">Share campaigns with your friends and unlock savings together! The more people you share with, the more deals everyone can benefit from.</p>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-head">⭐ <span data-i18n="rateTitle">Rate the App</span></div>
+      <div class="info-card rate-card">
+        <p class="sub" data-i18n="rateSub">If you like our app, give us 5 stars on Google Play!</p>
+        <div class="stars" id="stars">
+          <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span><span class="star" data-v="3">★</span><span class="star" data-v="4">★</span><span class="star" data-v="5">★</span>
+        </div>
+        <button class="rate-btn" id="rateBtn" type="button"><span>▶</span> <span data-i18n="rateBtn">Rate on Google Play</span></button>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-head">✉️ <span data-i18n="contactTitle">Contact</span></div>
+      <div class="info-card">
+        <div class="contact-row">
+          <div class="contact-left">
+            <div class="contact-ico">✉️</div>
+            <a class="contact-mail" href="mailto:daastudio42@gmail.com">daastudio42@gmail.com</a>
+          </div>
+          <button class="copy-btn" id="copyBtn" type="button">📋 <span data-i18n="copy">Copy</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-head">⚠️ <span data-i18n="importantTitle">Important</span></div>
+      <div class="warn-card">
+        <div class="warn-ico">⚠️</div>
+        <p><b data-i18n="importantBold">Keep the app always up to date.</b> <span data-i18n="importantText">Deals and links are regularly updated. Make sure you are using the latest version.</span></p>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-head">📄 <span data-i18n="legalTitle">Legal</span></div>
+      <div class="legal-row">
+        <button class="legal-btn" type="button" data-modal="privacy">🔒 <span data-i18n="privacy">Privacy Policy</span></button>
+        <button class="legal-btn" type="button" data-modal="terms">📄 <span data-i18n="terms">Terms & Conditions</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" type="button" data-page="home"><span class="ni">🏠</span><span data-i18n="navHome">Home</span></button>
+  <button class="nav-btn" type="button" data-page="promo"><span class="ni">🎟️</span><span data-i18n="navPromo">Promo</span></button>
+  <button class="nav-btn" type="button" data-page="info"><span class="ni">ℹ️</span><span data-i18n="navInfo">Info</span></button>
+  <button class="nav-btn" type="button" id="settingsBtn"><span class="ni">⚙️</span><span data-i18n="settingsTitle">Settings</span></button>
+</nav>
+
+<div class="modal-ov" id="settingsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="settingsTitle">Settings</h2>
+      <button class="modal-close" type="button" data-close="settings">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-block">
+        <div class="settings-lbl" data-i18n="appearance">Appearance</div>
+        <div class="theme-row">
+          <span data-i18n="darkMode">Dark Mode</span>
+          <div class="switch" id="themeSwitch"></div>
+        </div>
+      </div>
+      <div class="settings-block">
+        <div class="settings-lbl" data-i18n="appBehavior">App Behavior</div>
+        <div class="theme-row">
+          <span id="appModeLabel" data-i18n="openInMedia">Open in Media</span>
+          <div class="switch" id="appModeSwitch"></div>
+        </div>
+      </div>
+      <div class="settings-block">
+        <div class="settings-lbl" data-i18n="language">Language</div>
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-ov" id="privacyModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="privacy">Privacy Policy</h2>
+      <button class="modal-close" type="button" data-close="privacy">✕</button>
+    </div>
+    <div class="modal-body" id="privacyBody"></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="termsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 data-i18n="terms">Terms & Conditions</h2>
+      <button class="modal-close" type="button" data-close="terms">✕</button>
+    </div>
+    <div class="modal-body" id="termsBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.DaaStudio.WalmartAffiliate";
+  var P = "https://goto.walmart.com/c/3678565/565706/9383?veh=aff&sourceid=imp_000011112222333344&u=";
+
+  /* ============================================================
+     TÜM EXCEL VERİSİ — hiçbir satır/link atlanmadı.
+     Görünen metinlerde marka adı geçmez (politika gereği).
+     ============================================================ */
+  var GROUPS = [
+    { key: "savings", icon: "🏷️", items: [
+      ["Shop All Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fsavings"],
+      ["Clearance", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fclearance%3Fpovid%3Drweb_browse_dept_savings_clearance"],
+      ["Flash Deals", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fflash-deals"],
+      ["Best Sellers", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fbest-sellers%3Fpovid%3Drweb_browse_featured_best_sellers"],
+      ["New & Trending", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fnew-trending%2F7689165"],
+      ["Tailgating", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftailgating%2F6338015"],
+      ["Brand Shop Directory", P+"https%3A%2F%2Fwww.walmart.com%2Fbrand%2Fbranddirectory"],
+      ["Pride Always", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpride%2F9552002"],
+      ["All AAPI Everything", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Faapi-heritage-month%2F5891695"],
+      ["Behind Every Woman", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcelebrateher%2F8809618"],
+      ["Black & Unlimited", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsupporting-black-communities%2F5486926"],
+      ["Supporting Veterans", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcelebrating-veterans%2F9966313"],
+      ["Hispanic Heritage", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcelebrating-hispanic-communities%2F5593510"],
+      ["Adaptive Living", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fadaptive-at-walmart%2F6041066"],
+      ["W+ Membership", P+"https%3A%2F%2Fwww.walmart.com%2Fplus"]
+    ]},
+    { key: "grocery", icon: "🛒", items: [
+      ["Shop all Grocery", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffood%2F976759"],
+      ["EBT/SNAP eligible food", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsnap-online%2F1465096"],
+      ["Exclusively online", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fshop-more-than-your-store%2F7485418"],
+      ["Everyday meals", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdinner-tonight%2F5681029"],
+      ["Recipes", P+"https%3A%2F%2Fwww.walmart.com%2Fi%2Frecipe-library"],
+      ["Fresh Produce", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffresh-produce%2F976793"],
+      ["Meat & Seafood", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fmeat-seafood%2F9569500"],
+      ["Deli", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdeli%2F976789"],
+      ["Dairy & Eggs", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdairy-eggs%2F9176907"],
+      ["Bread & Bakery", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbakery-bread%2F976779"],
+      ["Frozen", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffrozen-foods%2F976791"],
+      ["Pantry", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpantry%2F976794"],
+      ["Breakfast & Cereal", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbreakfast-cereal%2F976783"],
+      ["Bake Center", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbaking%2F976780"],
+      ["Cookies", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcookies%2F1001391"],
+      ["Snacks", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsnacks-cookies-chips%2F976787"],
+      ["Candy", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcandy%2F1096070"],
+      ["Beverages", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbeverages%2F976782"],
+      ["Organic Foods", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Forganic-foods%2F976759_1228024"],
+      ["Gluten Free Foods", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdietary-lifestyle-shop%2F5004481"],
+      ["Food Gifts & Flowers Shop", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffood-gifts-flowers-shop%2F1089004"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fsavings%2Ffood"]
+    ]},
+    { key: "home", icon: "🏠", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fhome%2F4044"],
+      ["Furniture", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffurniture%2F103150"],
+      ["Mattresses & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fmattresses-accessories%2F539386"],
+      ["Kitchen & Dining", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fkitchen-dining%2F623679"],
+      ["Storage & Organization", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fstorage-organization%2F90828"],
+      ["Luggage & Travel", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fluggage%2F7333633"],
+      ["Appliances", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fappliances%2F90548"],
+      ["Vacuums, Steamers & Floorcare", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fvacuums-steamers-floor-care%2F4047%3Fpovid%3DGlobalNav_rWeb_HomeGardenTools_VacuumsSteamersFloorcare_ShopAll"],
+      ["Kitchen Appliances", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fkitchen-appliances%2F90546"],
+      ["Decor", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdecor%2F133012"],
+      ["Bedding", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbedding%2F539103"],
+      ["Bath", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbath%2F539095"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fall-home"]
+    ]},
+    { key: "patio", icon: "🌳", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpatio-garden%2F5428"],
+      ["Patio Furniture", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpatio-furniture%2F91416"],
+      ["Patio Sets", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-furniture%2Fpatio-sets%2F5428_91416_3013177"],
+      ["Conversation Sets", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Fpatio-conversation-sets%2F5428_91416_3013177_1225084"],
+      ["Outdoor Cooking", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fgrills-outdoor-cooking%2F4089"],
+      ["Gas Grills", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Fgas-grills%2F5428_4089_7375787_7991811"],
+      ["Charcoal", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Flump-charcoal-briquettes%2F5428_4089_9732116_5377022"],
+      ["Outdoor Decor", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpatio-outdoor-decor%2F1102183"],
+      ["Outdoor Rugs", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Foutdoor-rugs%2F5428_1102183_133056"],
+      ["Outdoor Cushions", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Foutdoor-cushions%2F5428_1102183_1225353"],
+      ["Outdoor Power Equipment", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Foutdoor-power-equipment%2F1102182"],
+      ["Lawn Mowers", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Flawn-mowers%2F5428_1102182_1225352"],
+      ["Lawn Care", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Flawn-care%2F5428_4091_6107689"],
+      ["Bird Seed", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbird-feeders-and-bird-houses%2Fbird-seed-and-food%2F5428_1102183_7713111_8673767"],
+      ["Pool Chemicals", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Fpool-chemicals%2F5428_132873_8964332"],
+      ["Garden Center", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fgarden-center%2F4091"],
+      ["Soil", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Fsoil%2F5428_4091_1229594_3290662"],
+      ["Mulch", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpatio-garden%2Fmulch%2F5428_4091_1229594_1229607"],
+      ["Live Plants", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Flive-plants%2F5428_6061364"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fpatio-and-garden"]
+    ]},
+    { key: "improvement", icon: "🛠️", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fhome-improvement%2F1072864"],
+      ["Heaters", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fspace-heaters%2F1072864_133032_1161932_1085403"],
+      ["Humidifiers", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fhumidifiers%2F1072864_133032_1231459_133042"],
+      ["Air Quality", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fair-quality%2F1072864_133032_1231459"],
+      ["Water Purification", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fwater-filters%2F1072864_6610571_1231153"],
+      ["Tools", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftools%2F1031899"],
+      ["Fasteners", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Ffasteners%2F1072864_1067612_1067614"],
+      ["Building Materials", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fbuilding-materials%2F1072864_1172176"],
+      ["Fans", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Ffans%2F1072864_133032_1231458_1230511"],
+      ["Wallpaper & Wall Coverings", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fwallpaper-wall-decals-wall-coverings%2F1072864_7141380"],
+      ["Kitchen Renovation", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fkitchen-renovation%2F1072864_1071485"],
+      ["Bathroom Renovation", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fbathroom-renovation%2F1072864_1045879"],
+      ["Shower Heads", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fshower-heads%2F1072864_1406684_3247335_4830378_9581595"],
+      ["Toilet Seats & Lids", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Ftoilet-seats-and-lids%2F1072864_1045879_5533759_4289910_6982244"],
+      ["Paint", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpaint%2F1067617"],
+      ["Flooring", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fflooring%2F1072864_1067616"],
+      ["Light Bulbs", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2FLight-Bulbs%2F1228347"],
+      ["Light Fixtures", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Flighting-light-fixtures%2F133113"],
+      ["Garage Storage", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fgarage-storage%2F1072864_1067618"],
+      ["Personal Protective Equipment", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fpersonal-protective-equipment%2F1072864_1031899_7124246"],
+      ["Adhesives & Glues", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpaint-supplies-tools%2Fadhesives-glues%2F1072864_1067617_1067621_1358553"],
+      ["Dehumidifiers", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fair-quality%2Fdehumidifiers%2F1072864_133032_1231459_112918"],
+      ["Air Conditioners", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-improvement%2Fair-conditioners%2F1072864_133032_1231458_133026"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fhome-improvement"]
+    ]},
+    { key: "clothing", icon: "👗", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fclothing%2F5438%3Fpovid%3DFashionDepartment_ShopAll"],
+      ["Premium Fashion", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpremium-fashion%2F7056862"],
+      ["New Arrivals", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fclothing-and-accessories%2Fnew-arrivals%3Fpovid%3DFashionDepartment_NewArrivals"],
+      ["Editors' Picks", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fclothing-and-accessories%2Feditors-picks%3Fpovid%3DFashionDepartment_EditorsPicks"],
+      ["Now Trending", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftrending%2F5289731%3Fpovid%3DFashionDepartment_WalmartStyle"],
+      ["Women", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fwomens-clothing%2F133162%3Fpovid%3DFashionDepartment_Women"],
+      ["Women's Plus", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fwomens-plus%2F133195%3Fpovid%3DFashionDepartment_WomensPlus"],
+      ["Men", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fmens-clothing%2F133197%3Fpovid%3DFashionDepartment_Men"],
+      ["Young Adult", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fyoung-adult%2F9055522%3Fpovid%3DFashionDepartment_YoungAdult"],
+      ["Kids", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fkids-clothing%2F7712430%3Fpovid%3DFashionDepartment_Kids"],
+      ["Baby & Toddler", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fclothing%2Fbaby-clothes%2F5438_7712430_8775031_4648145%3Fpovid%3DFashionDepartment_BabyToddler"],
+      ["Shoes", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fshoes%2F1045804%3Fpovid%3DFashionDepartment_Shoes"],
+      ["Jewelry & Watches", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fjewelry%2F3891%3Fpovid%3DFashionDepartment_JewelryWatches"],
+      ["Bags & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbags-accessories%2F1045799%3Fpovid%3DFashionDepartment_BagsAccessories"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fclothing-and-accessories%3Fpovid%3DFashionDepartment_Savings"]
+    ]},
+    { key: "toys", icon: "🧸", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftoys%2F4171"],
+      ["Action Figures", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Faction-figures%2F4172"],
+      ["Dolls & Dollhouses", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdolls-dollhouses%2F4187"],
+      ["Learning Toys", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2F14503_6502732"],
+      ["Dart Blasters", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Ftoy-shop%2Fexploratory%2Fblasters%3Fpovid%3DGlobalNav_rWeb_BabyKidsToys_ToysGames_Blasters"],
+      ["Games & Puzzles", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Ftoys%2Fboard-games%2F4171_4191_133123"],
+      ["Collectibles", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcollectibles%2F5967908"],
+      ["Cars, Drones & RC", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fremote-control-play-vehicles%2F4171_1111647"],
+      ["LEGO & Building Sets", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbuilding-sets-blocks%2F4171_4186"],
+      ["Pretend Play", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpretend-play%2F4171_4173"],
+      ["Outdoor Toys", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Foutdoor-toys%2F14521"],
+      ["Kids Bikes", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Ftoy-shop%2Fbikesandrideons%2Fkidsbikes"],
+      ["Ride-on Toys", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Ftoy-shop%2Fbikesandrideons%2Fpreschoolwheelsandrideons"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Ftoys"]
+    ]},
+    { key: "baby", icon: "🍼", items: [
+      ["All Baby", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbaby-products%2F5427"],
+      ["Baby Days", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fbaby"],
+      ["Diapers & Wipes", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdiapering%2F486190"],
+      ["Baby Registry", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbaby-registry%2F1229485"],
+      ["Baby Clothing", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2F5438_7712430_8775031_4648145"],
+      ["Toddler Clothing", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2F5438_7712430_2700757_2676407"],
+      ["Kids Clothing", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fkids-clothing%2F7712430"]
+    ]},
+    { key: "videogames", icon: "🎮", items: [
+      ["Shop all", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fvideo-games%2F2636"],
+      ["Xbox", P+"https%3A%2F%2Fwww.walmart.com%2Fbrand%2Fxbox%2F10063717"],
+      ["PlayStation", P+"https%3A%2F%2Fwww.walmart.com%2Fbrand%2Fplaystation%2F10033766"],
+      ["Nintendo", P+"https%3A%2F%2Fwww.walmart.com%2Fbrand%2Fnintendo%2F10030719%3FselectedSellerId%3D0"],
+      ["Video Game Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fvideo-games%2Fvideo-game-accessories%2F2636_1229019"],
+      ["Virtual Reality", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fvideo-games%2Fvirtual-reality%2F2636_5454301"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fvideo-games%2Fvirtual-reality%2F2636_5454301"]
+    ]},
+    { key: "electronics", icon: "💻", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Felectronics%2F3944"],
+      ["TV & Video", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftv-video%2F1060825"],
+      ["Home Audio & Theater", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-audio-theater%2F3944_77622"],
+      ["Smart Home", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsmart-home%2F1229875"],
+      ["Tablets & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fipad-tablets%2F3944_1078524"],
+      ["Computers", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Felectronics%2Flaptops%2F3944_1089430_3951"],
+      ["Cell Phones", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Felectronics%2Flaptops%2F3944_1089430_3951"],
+      ["Wearable Tech", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fwearable-technology%2F1229723"],
+      ["Cameras, Camcorders & Drones", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcameras-camcorders%2F133277"],
+      ["Photo Services", P+"https%3A%2F%2Fphotos3.walmart.com"],
+      ["Portable Audio", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Felectronics%2Fportable-audio%2F3944_133251_96469_1037719"],
+      ["Auto Electronics", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fauto-electronics%2F3947"],
+      ["Video Games", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fvideo-games%2F2636"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Felectronics"]
+    ]},
+    { key: "pharmacy", icon: "⚕️", items: [
+      ["All Health & Wellness", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fthe-wellness-hub%2F5523094"],
+      ["Pharmacy", P+"https%3A%2F%2Fwww.walmart.com%2Fhealth-and-wellness%2Fcp%2Fpharmacy%2F5431"],
+      ["Allergy & Sinus", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fallergy-sinus%2F3771182"],
+      ["Vitamins & Supplements", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fvitamins-supplements%2F1005863"],
+      ["Caregiver Hub", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcaregiver%2F2915579"],
+      ["Protein, Fitness, & Weight Management", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fprotein-fitness%2F1166769"],
+      ["Women's Wellness", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffeminine-care%2F1091866"],
+      ["Pain Management", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpain-management%2F6972993"],
+      ["First Aid & Injury Recovery", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffirst-aid%2F2571007"],
+      ["Vision Center", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fprescription-glasses%2F1907657"],
+      ["Digestive Health & Wellness", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdigestive-health%2F1396434"],
+      ["Cough, Cold, & Flu", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcough-cold-flu-medicine%2F4661388"],
+      ["Eyecare", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2F9575239"],
+      ["Diabetes Management", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdiabetes-support%2F1231757"],
+      ["International Medicine", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2F4178898"],
+      ["Benefits Hub", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbenefit-programs%2F4137417"]
+    ]},
+    { key: "personalcare", icon: "🧴", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpersonal-care%2F1005862"],
+      ["Multipacks", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fseasonal%2Fpersonal-care-stock-up%2F1085632_9267270_7332448"],
+      ["Bath & Body", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbath-body%2F1071969"],
+      ["Oral Care", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Foral-care%2F1007221"],
+      ["Feminine Care", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpersonal-care%2Ffeminine-care%2F1005862_1091866"],
+      ["Incontinence", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpersonal-care%2Fincontinence%2F1005862_1225655"],
+      ["Sexual Wellness", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsexual-wellness%2F1414629"],
+      ["Shaving", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fshaving%2F1007220"],
+      ["Men's Grooming", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fmens-grooming%2F1056884"],
+      ["Sunscreen", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpersonal-care%2Fsunscreen%2F1005862_1001508_8279042"],
+      ["Self Tanners", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbeauty%2Fself-tanners-bronzers%2F1085666_1007039_1001508_6439038"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fbeauty-and-personal-care"]
+    ]},
+    { key: "beauty", icon: "💄", items: [
+      ["All Beauty", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbeauty%2F1085666"],
+      ["Premium Beauty", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fpremium-beauty%2F7924299"],
+      ["Makeup", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fmakeup%2F1007040"],
+      ["Haircare", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fhair-care%2F1007219"],
+      ["Skincare", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fskin-care%2F1007039"],
+      ["Fragrance", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffragrances%2F133225"],
+      ["Nail Care", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbeauty%2Fnail-care%2F1085666_3592123"],
+      ["Suncare & Tanning", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbeauty%2Ffacial-sunscreen%2F1085666_1007039_4046177%3Fpovid%3DBeauty_SkincareCP_Hubspokes_Shopbycategory_Suncare_081324"],
+      ["Beauty Tech & Tools", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbeauty%2Fbeauty-tools-tech%2F1085666_2446618%3Fpovid%3DGlobalNav_rWeb_Beauty_Beauty_BeautyTechTools_051123"],
+      ["Men's Grooming", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fmens-essentials%2F1056884"],
+      ["Beauty Box", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbeauty%2Fwalmart-beauty-box%2F1085666_4820682_9411485%3Fpovid%3DGlobalNav_rWeb_Beauty_BeautyBox_TrendinginBeauty_100523"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fbeauty-and-personal-care%3Fpovid%3DGlobalNav_rWeb_Beauty_FeaturedShops_BeautyDeals_051123"]
+    ]},
+    { key: "auto", icon: "🚗", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fauto-tires%2F91083"],
+      ["Tires", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftires-accessories%2F1077064"],
+      ["Batteries & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbatteries-accessories%2F1104292"],
+      ["Auto Care Center", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fauto-services%2F1087266"],
+      ["Oils and Fluids", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Foils-fluids%2F1104294"],
+      ["Replacement Auto Parts", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fautomotive-replacement-parts%2F1074765"],
+      ["Auto Electronics", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fauto-electronics%2F3947"],
+      ["Exterior Car Parts & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fexterior-car-parts-accessories%2F1074784"],
+      ["Interior Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Finterior-parts-accessories%2F1074769"],
+      ["Automotive Tools & Equipment", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fauto-tires%2Fautomotive-tools-equipment%2F91083_5941050"],
+      ["Auto Detailing & Car Care", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcar-detailing%2F1212910"],
+      ["Wheels and Rims", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fauto-tires%2Fwheels-and-rims%2F91083_4375198"],
+      ["Truck Parts & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftruck-accessories-truck-parts%2F1752665"],
+      ["RV Parts & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fauto-tires%2Frv-parts-accessories%2F91083_2983678"],
+      ["OEM Parts", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fauto-tires%2Foem-parts%2F91083_4108114"],
+      ["Motorcycle Parts & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fauto-tires%2Fmotorcycle-parts-accessories%2F91083_4530084"],
+      ["Vehicles", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fauto-tires%2Fvehicles%2F91083_5320758"],
+      ["Automotive Apparel", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fauto-tires%2Fautomotive-apparel%2F91083_2786870"],
+      ["Car Safety & Car Security", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fauto-tires%2Fcar-safety-car-security%2F91083_1074766"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fauto"]
+    ]},
+    { key: "household", icon: "🧻", items: [
+      ["All Household Essentials", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fhousehold-essentials%2F1115193"],
+      ["Delivery Subscriptions", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fhousehold-essentials-subscription%2F1115193_7023530%3Ffacet%3Dsubscription_eligible%3ASubscription"],
+      ["Cleaning Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fcleaning-supplies%2F1115193_1071966"],
+      ["Laundry", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Flaundry%2F1115193_1071967"],
+      ["Bathroom", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fbathroom%2F1115193_1071965"],
+      ["Kitchen", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fkitchen%2F1115193_1071968"],
+      ["Paper & Plastic", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fpaper-plastic%2F1115193_1073264"],
+      ["Air Fresheners", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fair-fresheners%2F1115193_1025739"],
+      ["Cold & Flu Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fcough-allergy-supplies%2F1115193_3787768"],
+      ["Pest Control", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fpest-control%2F1115193_1025745"],
+      ["Batteries", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhousehold-essentials%2Fbatteries%2F1115193_1076905"],
+      ["Business Supplies", P+"https%3A%2F%2Fbusiness.walmart.com%2Fcp%2Frestroom%2F8398061%3Fpovid%3D8398061_flyout_WMThouseholdessentialsFlyout"]
+    ]},
+    { key: "sports", icon: "⚽", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsports-and-outdoors%2F4125"],
+      ["Sports", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsports%2F4161"],
+      ["Basketball", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fsports-outdoors%2Fbasketball%2F4125_4161_4165"],
+      ["Football", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fsports-outdoors%2Ffootball-gear-equipment%2F4125_4161_434036"],
+      ["Golf", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fsports-outdoors%2Fgolf-equipment%2F4125_4161_4152"],
+      ["Pickleball", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fsports-outdoors%2Fpickleball%2F4125_4161_6675878"],
+      ["Soccer", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fsports-outdoors%2Fsoccer-gear-equipment%2F4125_4161_432196"],
+      ["Fitness", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fexercise-fitness%2F4134"],
+      ["Outdoor Sports", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Foutdoor-sports%2F546956"],
+      ["Bikes", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbikes%2F1081404"],
+      ["Boats & Marine", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fboats-marine%2F1208159"],
+      ["Camping", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcamping-gear%2F4128"],
+      ["Fishing", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffishing-gear%2F111667"],
+      ["Hunting", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fhunting%2F4155"],
+      ["Sports Shooting", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fshooting%2F1107532"],
+      ["Outdoor Toys", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Foutdoor-toys%2F14521"],
+      ["Trampolines", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fsports-outdoors%2Ftrampolines%2F4125_1224931_5230"],
+      ["Swing Sets", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Ftoys%2Fswing-sets%2F4171_14521_6449441"],
+      ["Swimming Pools & Spas", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fswimming-pools-and-spas%2F132873"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fsports-and-outdoors"]
+    ]},
+    { key: "pets", icon: "🐾", items: [
+      ["The Pet Event", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fthe-pet-event%2F6286537"],
+      ["Pet Prescriptions", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2F8328098%3Fpovid%3DGlobalNav_rWeb_Pets_PetSupplies_PetPharmacy"],
+      ["Dog Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdogs%2F202072%3Fpovid%3DGlobalNav_rWeb_Pets_PetSupplies_DogCP"],
+      ["Dog Food", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpets%2Fdog-food-and-treats%2F5440_202072_6432755%3Fpovid%3DGlobalNav_rWeb_Pets_PetSupplies_DogFood"],
+      ["Dog Toys", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fdogs%2Fdog-toys%2F5440_202072_2243339%3Fpovid%3DGlobalNav_rWeb_Pets_PetSupplies_DogToys"],
+      ["Cat Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcats%2F202073%3Fpovid%3DGlobalnav_rweb_Pets_PetSupplies_CatCP"],
+      ["Cat Food", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpets%2Fcat-food%2F5440_202073_1749780%3Fpovid%3DGlobalnav_rweb_Pets_PetSupplies_CatFood"],
+      ["Cat Toys", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fcats%2Fcat-toys%2F5440_202073_2584809%3Fpovid%3DGlobalNav_rWeb_Pets_PetSupplies_CatToys"],
+      ["Fish & Aquatic Pets", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffish-supplies%2F202074%3Fpovid%3DGlobalnav_rweb_Pets_PetSupplies_FishCP"],
+      ["Farm Animals", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffarm-animals%2F4024509%3Fpovid%3DGlobalnav_rweb_Pets_PetSupplies_FarmAnimalCP"],
+      ["Small Animals", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsmall-animals%2F1001299%3Fpovid%3DGlobalnav_rweb_Pets_PetSupplies_SmallAnimalCP"],
+      ["Reptiles", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Freptiles%2F6833286%3Fpovid%3DGlobalnav_rweb_Pets_PetSupplies_ReptileCP"],
+      ["Birds", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fbirds%2F228734%3Fpovid%3DGlobalnav_rweb_Pets_PetSupplies_BirdCP"]
+    ]},
+    { key: "school", icon: "✏️", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Foffice-supplies%2F1229749"],
+      ["School Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fschool-supplies%2F1086045"],
+      ["Teacher's Classroom Shop", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fteaching-classroom-supplies%2F3462603"],
+      ["Bulk Teaching Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Foffice-supplies%2Fteachers-supplies-in-bulk%2F1229749_3462603_1889202"],
+      ["School Arts and Crafts", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Foffice-supplies%2Fschool-arts-crafts%2F1229749_1086045_1718345"],
+      ["Shipping & Moving", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fshipping-moving%2F2696828"],
+      ["Safes & Lockboxes", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fhome-safety%2Fsafes-lockboxes%2F1072864_1068865_1231016"],
+      ["For Business", P+"https%3A%2F%2Fbusiness.walmart.com"],
+      ["Pens", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Foffice-supplies%2Fpens%2F1229749_8843226_1988510"],
+      ["Notebooks & Pads", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fnotebooks-pads%2F1229749_4796182"],
+      ["Calendars & Planners", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Foffice-supplies%2Fplanners%2F1229749_8412191"],
+      ["Markers & Highlighters", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Foffice-supplies%2Fmarkers%2F1229749_8843226_4078147"],
+      ["Paper", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fpaper%2F1229749_6562796"],
+      ["Pencils & Pencil Sharpeners", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Foffice-supplies%2Fpencils%2F1229749_8843226_9412206"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Foffice-and-activities"]
+    ]},
+    { key: "arts", icon: "🎨", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Farts-crafts-and-sewing%2F1334134"],
+      ["Sewing Machines & Accessories", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fsewing%2F1094704"],
+      ["Die Cutting", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Farts-crafts-sewing%2Fdie-cutting%2F1334134_3123463"],
+      ["Fabric", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ffabric%2F4232946"],
+      ["Arts & Crafts Furniture and Storage", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Farts-crafts-sewing%2Farts-crafts-furniture-and-storage%2F1334134_6355365"],
+      ["Craft Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fcrafting%2F6172404"],
+      ["Art Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fart-supplies%2F5899871"],
+      ["Knitting & Crochet", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Farts-crafts-sewing%2Fknitting-crochet%2F1334134_9951143_4880989"],
+      ["Arts & Crafts for Kids", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Farts-crafts-for-kids%2F4171_645779"],
+      ["Beading & Jewelry Making", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Farts-crafts-sewing%2Fbeading-jewelry-making%2F1334134_4533160"],
+      ["Fabric & Apparel Crafting", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Farts-crafts-sewing%2Fshop-all-fabric-apparel-crafting%2F1334134_6172404_3659773_9445686"],
+      ["Artificial Plants and Flowers", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fartificial-plants-flowers%2F4510225"],
+      ["Party Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fparty-occasions%2F2637"],
+      ["Gift Wrap", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fgift-wrap-supplies%2F2637_9402292"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fall-home%2Farts-crafts-and-sewing"]
+    ]},
+    { key: "movies", icon: "🎬", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fmovies-tv%2F4096"],
+      ["4K Ultra HD Movies", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2F4k-ultra-hd-movies%2F4096_3315790"],
+      ["Blu-ray Movies", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmovies-tv-shows%2Fblu-ray-movies%2F4096_616859"],
+      ["DVD Movies", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmovies-tv-shows%2Fdvd-movies%2F4096_8073310_7001804"],
+      ["4K Ultra HD TV Shows", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmovies-tv-shows%2Ftv-shows-4k-ultra-hd%2F4096_6003122_2378322"],
+      ["Blu-ray TV Shows", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmovies-tv-shows%2Ftv-shows-blu-ray%2F4096_6003122_8068379"],
+      ["DVD TV Shows", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmovies-tv-shows%2Ftv-shows-dvd%2F4096_6003122_3476135"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fvideo-games-and-media%3Fcat_id%3D4096"]
+    ]},
+    { key: "music", icon: "🎵", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fmusic"],
+      ["Turntables", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Frecord-players"],
+      ["Musical instruments", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fmusical-instruments"],
+      ["Rap & hip-hop", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmusic%2Frap-hip-hop-on-cds-vinyl%2F4104_4117"],
+      ["Rock", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmusic%2Frock-music%2F4104_4118"],
+      ["Pop", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmusic%2Fpop-music%2F4104_4115"],
+      ["Country", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmusic%2Fcountry-music%2F4104_4109"],
+      ["Classical", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fmusic%2Fclassical-music-on-cd-or-vinyl%2F4104_4108"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fvideo-games-and-media%3Fcat_id%3D4104"]
+    ]},
+    { key: "books", icon: "📚", items: [
+      ["Shop all books", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2FBooks%2F3920"],
+      ["Kobo eReaders", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbooks%2Fkobo-ereader-devices-accessories%2F3920_3252253"],
+      ["Children's books", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fchildrens-kids-books%2F3920_582053"],
+      ["Textbooks", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Ftextbooks%2F3920_582377"],
+      ["Teen & Young Adult books", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbooks%2Fteen-young-adult-books%2F3920_1068785"],
+      ["Magazines", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbooks%2Fmagazines%2F3920_3298715"],
+      ["Biographies & Memoirs", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbooks%2Fbiographies-memoirs%2F3920_5196470"],
+      ["Literature & Fiction", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbooks%2Fliterature-fiction-books%2F3920_582105"],
+      ["Comics & Graphic Novels", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbooks%2Fcomic-books-graphic-novels%2F3920_1095293"],
+      ["Arts & Entertainment", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Farts-entertainment-books%2F3920_582321"],
+      ["Cookbooks, Food, & Wine", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fbooks%2Fcookbooks-food-wine%2F3920_3036003"],
+      ["Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fdeals%2Fvideo-games-and-media%3Fcat_id%3D3920"]
+    ]},
+    { key: "seasonal", icon: "🎊", items: [
+      ["Shop All", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fparty-occasions%2F2637"],
+      ["Baby Shower", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fbaby-shower-party-supplies%2F2637_1042319_4687421"],
+      ["Balloons", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fballoons%2F2637_1042319_1212898_3956207"],
+      ["Balloon Arches", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fballoon-arch%2F2637_1042319_1212898_3956207_2139180_4860386"],
+      ["Balloons by Color", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fballoons-by-color%2F2637_1042319_1212898_3956207_6986611"],
+      ["Birthday Party Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fbirthday-party-supplies%2F2637_8972913_8516046"],
+      ["Gender Reveal", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fgender-reveal-party-supplies%2F2637_9103747"],
+      ["Helium Tanks", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fhelium-tanks%2F2637_1042319_1212898_4114382"],
+      ["Themed Party Supplies", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fparty-occasions%2Fthemed-party-supplies%2F2637_5817905"],
+      ["Halloween", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fhalloween%2F9516159"],
+      ["Toy Shop", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftoys%2F4171"],
+      ["Game Day", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fgame-day%2F1091906"]
+    ]},
+    { key: "giftcards", icon: "🎁", items: [
+      ["Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fgift-cards%2F96894"],
+      ["Gaming Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fgifts-registry%2Fgaming-gift-cards%2F1094765_96894_8922996_9379468"],
+      ["Restaurant Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fgifts-registry%2Frestaurant-gift-cards%2F1094765_96894_8922996_8305131"],
+      ["Retail Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fgifts-registry%2Fretail-gift-cards%2F1094765_96894_8922996_3374424"],
+      ["Prepaid Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fcell-phones%2Fphone-data-plans%2F1105910_4960552"],
+      ["Entertainment Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fgifts-registry%2Fentertainment-gift-cards%2F1094765_96894_8922996_2765943"],
+      ["Travel Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fgifts-registry%2Ftravel-gift-cards%2F1094765_96894_8922996_9617007"],
+      ["Prepaid Minutes Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fcell-phones%2Fphone-data-plans%2F1105910_4960552"],
+      ["Lifestyle Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fgifts-registry%2Flifestyle-gift-cards%2F1094765_96894_8922996_7573523"],
+      ["Plastic Gift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fgifts-registry%2Fwalmart-plastic-gift-cards%2F1094765_96894_4851051_2605360_4027391"],
+      ["eGift Cards", P+"https%3A%2F%2Fwww.walmart.com%2Fbrowse%2Fgifts-registry%2Fegift-cards%2F1094765_96894_4851051_2852534"]
+    ]},
+    { key: "services", icon: "⭐", items: [
+      ["Rollbacks & more", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fsavings"],
+      ["Pharmacy", P+"https%3A%2F%2Fwww.walmart.com%2Fhealth-and-wellness%2Fcp%2Fpharmacy%2F5431"],
+      ["Holiday Shop", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fchristmas-shop%2F1386088"],
+      ["Get it Fast", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fget-it-fast%2F6545138"],
+      ["Gifting", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fgifts%2Fholiday"],
+      ["Toys", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Ftoys%2F4171"],
+      ["New Arrivals", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fnew-arrivals%2F2593086"],
+      ["Trending", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fnow-trending%2F7689165"],
+      ["Meals Made Easy", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fdinner-tonight%2F5681029"],
+      ["Exclusive Brands", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2Fonly-at-walmart%2F2119250"],
+      ["Credit Card", P+"https%3A%2F%2Fwww.walmart.com%2Fcp%2F9435689%3Futm_content%3DWMD-CRD-HPGN"],
+      ["Plus Membership", P+"https%3A%2F%2Fwww.walmart.com%2Fplus"]
+    ]}
+  ];
+
+  var LANGS = [
+    { code: "en", label: "English", flag: "🇬🇧" },
+    { code: "tr", label: "Türkçe", flag: "🇹🇷" },
+    { code: "es", label: "Español", flag: "🇪🇸" },
+    { code: "de", label: "Deutsch", flag: "🇩🇪" },
+    { code: "fr", label: "Français", flag: "🇫🇷" },
+    { code: "it", label: "Italiano", flag: "🇮🇹" },
+    { code: "pt", label: "Português", flag: "🇵🇹" },
+    { code: "ja", label: "日本語", flag: "🇯🇵" },
+    { code: "ko", label: "한국어", flag: "🇰🇷" },
+    { code: "zh", label: "中文", flag: "🇨🇳" }
+  ];
+
+  /* Ana kategori (grup) isimleri — 10 dilde */
+  var GRP = {
+    en: { savings:"Savings & Featured Shops", grocery:"Grocery", home:"Home, Furniture & Appliances", patio:"Patio & Garden", improvement:"Home Improvement", clothing:"Clothing, Shoes & Accessories", toys:"Toys", baby:"Baby & Kids", videogames:"Video Games", electronics:"Electronics", pharmacy:"Pharmacy, Health & Wellness", personalcare:"Personal Care", beauty:"Beauty", auto:"Auto & Tires", household:"Household Essentials", sports:"Sports & Outdoors", pets:"Pets", school:"School & Office Supplies", arts:"Arts, Crafts, Sewing & Party Supplies", movies:"Movies & TV", music:"Music & Vinyl", books:"Books", seasonal:"Seasonal & Celebrations", giftcards:"Gift Cards", services:"Featured Services" },
+    tr: { savings:"Tasarruflar & Öne Çıkan Mağazalar", grocery:"Market & Gıda", home:"Ev, Mobilya & Beyaz Eşya", patio:"Bahçe & Peyzaj", improvement:"Ev Geliştirme", clothing:"Giyim, Ayakkabı & Aksesuar", toys:"Oyuncak", baby:"Bebek & Çocuk", videogames:"Video Oyunları", electronics:"Elektronik", pharmacy:"Eczane, Sağlık & Zindelik", personalcare:"Kişisel Bakım", beauty:"Güzellik", auto:"Oto & Lastik", household:"Temel Ev Ürünleri", sports:"Spor & Açık Hava", pets:"Evcil Hayvanlar", school:"Okul & Ofis Malzemeleri", arts:"Sanat, El İşi, Dikiş & Parti", movies:"Film & Dizi", music:"Müzik & Plak", books:"Kitaplar", seasonal:"Mevsimsel & Kutlamalar", giftcards:"Hediye Kartları", services:"Öne Çıkan Hizmetler" },
+    es: { savings:"Ahorros y Tiendas Destacadas", grocery:"Comestibles", home:"Hogar, Muebles y Electrodomésticos", patio:"Patio y Jardín", improvement:"Mejoras para el Hogar", clothing:"Ropa, Zapatos y Accesorios", toys:"Juguetes", baby:"Bebé y Niños", videogames:"Videojuegos", electronics:"Electrónica", pharmacy:"Farmacia, Salud y Bienestar", personalcare:"Cuidado Personal", beauty:"Belleza", auto:"Automóvil y Neumáticos", household:"Esenciales del Hogar", sports:"Deportes y Aire Libre", pets:"Mascotas", school:"Escuela y Oficina", arts:"Artes, Manualidades y Fiesta", movies:"Películas y TV", music:"Música y Vinilos", books:"Libros", seasonal:"Temporada y Celebraciones", giftcards:"Tarjetas de Regalo", services:"Servicios Destacados" },
+    de: { savings:"Angebote & Ausgewählte Shops", grocery:"Lebensmittel", home:"Haushalt, Möbel & Geräte", patio:"Garten & Balkon", improvement:"Heimwerken", clothing:"Kleidung, Schuhe & Accessoires", toys:"Spielzeug", baby:"Baby & Kind", videogames:"Videospiele", electronics:"Elektronik", pharmacy:"Apotheke, Gesundheit & Wellness", personalcare:"Körperpflege", beauty:"Beauty", auto:"Auto & Reifen", household:"Haushaltsbedarf", sports:"Sport & Outdoor", pets:"Haustiere", school:"Schul- & Bürobedarf", arts:"Basteln, Nähen & Party", movies:"Filme & TV", music:"Musik & Vinyl", books:"Bücher", seasonal:"Saison & Feiern", giftcards:"Geschenkkarten", services:"Empfohlene Dienste" },
+    fr: { savings:"Économies & Boutiques en Vedette", grocery:"Épicerie", home:"Maison, Meubles & Électroménager", patio:"Jardin & Terrasse", improvement:"Rénovation de la Maison", clothing:"Vêtements, Chaussures & Accessoires", toys:"Jouets", baby:"Bébé & Enfants", videogames:"Jeux Vidéo", electronics:"Électronique", pharmacy:"Pharmacie, Santé & Bien-être", personalcare:"Soins Personnels", beauty:"Beauté", auto:"Auto & Pneus", household:"Essentiels de la Maison", sports:"Sports & Plein Air", pets:"Animaux de Compagnie", school:"Fournitures Scolaires & de Bureau", arts:"Loisirs Créatifs & Fêtes", movies:"Films & TV", music:"Musique & Vinyles", books:"Livres", seasonal:"Saisons & Célébrations", giftcards:"Cartes Cadeaux", services:"Services en Vedette" },
+    it: { savings:"Risparmio e Negozi in Evidenza", grocery:"Alimentari", home:"Casa, Mobili ed Elettrodomestici", patio:"Giardino e Patio", improvement:"Ristrutturazione Casa", clothing:"Abbigliamento, Scarpe e Accessori", toys:"Giochi", baby:"Bambini e Neonati", videogames:"Videogiochi", electronics:"Elettronica", pharmacy:"Farmacia, Salute e Benessere", personalcare:"Igiene Personale", beauty:"Bellezza", auto:"Auto e Gomme", household:"Articoli per la Casa", sports:"Sport e All'Aperto", pets:"Animali Domestici", school:"Scuola e Ufficio", arts:"Arte, Hobby e Feste", movies:"Film e TV", music:"Musica e Vinili", books:"Libri", seasonal:"Stagioni e Celebrazioni", giftcards:"Carte Regalo", services:"Servizi in Evidenza" },
+    pt: { savings:"Economia e Lojas em Destaque", grocery:"Mercearia", home:"Casa, Móveis e Eletrodomésticos", patio:"Pátio e Jardim", improvement:"Melhorias para a Casa", clothing:"Roupas, Sapatos e Acessórios", toys:"Brinquedos", baby:"Bebês e Crianças", videogames:"Videogames", electronics:"Eletrônicos", pharmacy:"Farmácia, Saúde e Bem-estar", personalcare:"Cuidados Pessoais", beauty:"Beleza", auto:"Automóveis e Pneus", household:"Essenciais do Lar", sports:"Esportes e Ar Livre", pets:"Animais de Estimação", school:"Escola e Escritório", arts:"Artes, Artesanato e Festa", movies:"Filmes e TV", music:"Música e Vinis", books:"Livros", seasonal:"Sazonal e Celebrações", giftcards:"Cartões-Presente", services:"Serviços em Destaque" },
+    ja: { savings:"お得情報 & おすすめショップ", grocery:"食品・雑貨", home:"ホーム・家具・家電", patio:"ガーデン・パティオ", improvement:"ホームリフォーム", clothing:"服・靴・アクセサリー", toys:"おもちゃ", baby:"ベビー・キッズ", videogames:"ビデオゲーム", electronics:"エレクトロニクス", pharmacy:"ファーマシー・健康・ウェルネス", personalcare:"パーソナルケア", beauty:"ビューティー", auto:"車・タイヤ", household:"家庭用品", sports:"スポーツ・アウトドア", pets:"ペット", school:"学用品・オフィス用品", arts:"アート・工作・パーティー", movies:"映画・テレビ", music:"音楽・レコード", books:"本", seasonal:"季節・イベント", giftcards:"ギフトカード", services:"おすすめサービス" },
+    ko: { savings:"세일 & 추천 숍", grocery:"식료품", home:"홈·가구·가전", patio:"정원 & 마당", improvement:"홈리모델링", clothing:"의류·신발·액세서리", toys:"장난감", baby:"유아·아동", videogames:"비디오 게임", electronics:"전자제품", pharmacy:"약국·건강·웰니스", personalcare:"개인 관리", beauty:"뷰티", auto:"자동차·타이어", household:"생활필수품", sports:"스포츠·아웃도어", pets:"반려동물", school:"학교·사무용품", arts:"공예·파티 용품", movies:"영화·TV", music:"음악·바이닐", books:"도서", seasonal:"시즌·축제", giftcards:"기프트 카드", services:"추천 서비스" },
+    zh: { savings:"优惠与精选商店", grocery:"食品杂货", home:"家居、家具与家电", patio:"庭院与花园", improvement:"家装改造", clothing:"服装、鞋类与配饰", toys:"玩具", baby:"婴幼儿用品", videogames:"电子游戏", electronics:"电子产品", pharmacy:"药房、健康与保健", personalcare:"个人护理", beauty:"美妆", auto:"汽车与轮胎", household:"家庭必需品", sports:"运动与户外", pets:"宠物用品", school:"学校与办公用品", arts:"手工艺术与派对用品", movies:"电影与电视", music:"音乐与黑胶", books:"图书", seasonal:"季节与庆典", giftcards:"礼品卡", services:"特色服务" }
+  };
+
+  var I18N = {
+    en: { heroBadge:"Global Marketplace", heroTitle1:"Save Smarter,", heroTitle2:"Shop the Best", heroSub:"Explore 25 departments and 300+ curated deals — all through our affiliate links in one place.", featured:"Featured", allCategories:"All Departments", expandAll:"Expand All", collapseAll:"Collapse", items:"links", navHome:"Home", navPromo:"Promo", navInfo:"Info", promoTitle:"Promo Codes", promoSub:"Exclusive promo codes for Affiliate Marketing. Check back soon!", promoActive:"Active Promo Codes", promoEmptyTitle:"Coming Soon", promoEmptyText:"Promo codes will be shared soon. Stay tuned!", infoPageTitle:"About & Info", infoPageSub:"Learn more about the app and get in touch.", infoSectionTitle:"App Purpose", infoText:"This app gives you fast access to the best shopping deals through affiliate links. Our goal is to simplify discovery and bring the top offers together in one place.", infoShareText:"Share campaigns with your friends and unlock savings together! The more people you share with, the more deals everyone can benefit from.", rateTitle:"Rate the App", rateSub:"If you like our app, give us 5 stars on Google Play!", rateBtn:"Rate on Google Play", contactTitle:"Contact", copy:"Copy", importantTitle:"Important", importantBold:"Keep the app always up to date.", importantText:"Deals and links are regularly updated. Make sure you are using the latest version.", legalTitle:"Legal", privacy:"Privacy Policy", terms:"Terms & Conditions", settingsTitle:"Settings", appearance:"Appearance", darkMode:"Dark Mode", language:"Language", appBehavior:"App Behavior", openInMedia:"Open in Media", openInApp:"Open in App", copied:"Copied!", shareCopied:"Link copied! You can share it with your friends.", explore:"Explore" },
+    tr: { heroBadge:"Küresel Pazar Yeri", heroTitle1:"Daha Akıllı Alışveriş,", heroTitle2:"En İyileri Keşfet", heroSub:"25 departman ve 300'den fazla özenle seçilmiş fırsatı keşfedin — hepsi affiliate linklerimizle tek yerde.", featured:"Öne Çıkanlar", allCategories:"Tüm Departmanlar", expandAll:"Tümünü Aç", collapseAll:"Topla", items:"link", navHome:"Ana Sayfa", navPromo:"Promosyon", navInfo:"Bilgi", promoTitle:"Promosyon Kodları", promoSub:"Affiliate Marketing için özel promosyon kodları. Yakında tekrar kontrol edin!", promoActive:"Aktif Promosyon Kodları", promoEmptyTitle:"Yakında", promoEmptyText:"Promosyon kodları yakında paylaşılacaktır. Takipte kalın!", infoPageTitle:"Hakkında & Bilgi", infoPageSub:"Uygulama hakkında daha fazla bilgi edinin ve bizimle iletişime geçin.", infoSectionTitle:"Uygulama Amacı", infoText:"Bu uygulama, en iyi alışveriş fırsatlarına affiliate linkler aracılığıyla hızlı erişim sağlar. Amacımız keşfi basitleştirmek ve en iyi teklifleri tek bir yerde toplamaktır.", infoShareText:"Kampanyaları arkadaşlarınızla paylaşın ve birlikte tasarruf edin! Ne kadar çok kişiyle paylaşırsanız, o kadar çok kişi fırsatlardan yararlanır.", rateTitle:"Uygulamaya Oy Ver", rateSub:"Uygulamamızı beğendiyseniz Google Play'de 5 yıldız verin!", rateBtn:"Google Play'de Oyla", contactTitle:"İletişim", copy:"Kopyala", importantTitle:"Önemli", importantBold:"Uygulamayı sürekli güncel tutunuz.", importantText:"Fırsatlar ve linkler düzenli olarak güncellenmektedir. En son sürümü kullandığınızdan emin olun.", legalTitle:"Yasal", privacy:"Gizlilik Politikası", terms:"Kullanım Şartları", settingsTitle:"Ayarlar", appearance:"Görünüm", darkMode:"Karanlık Mod", language:"Dil", appBehavior:"Uygulama Davranışı", openInMedia:"Medya Oynatıcıda Aç", openInApp:"Uygulamada Aç", copied:"Kopyalandı!", shareCopied:"Link kopyalandı! Arkadaşlarınızla paylaşabilirsiniz.", explore:"Keşfet" },
+    es: { heroBadge:"Mercado Global", heroTitle1:"Ahorra Más,", heroTitle2:"Compra lo Mejor", heroSub:"Explora 25 departamentos y más de 300 ofertas seleccionadas — todo a través de nuestros enlaces de afiliado.", featured:"Destacados", allCategories:"Todos los Departamentos", expandAll:"Expandir Todo", collapseAll:"Colapsar", items:"enlaces", navHome:"Inicio", navPromo:"Promo", navInfo:"Info", promoTitle:"Códigos Promocionales", promoSub:"Códigos promo exclusivos para Affiliate Marketing. ¡Vuelve pronto!", promoActive:"Códigos Promo Activos", promoEmptyTitle:"Próximamente", promoEmptyText:"Los códigos promocionales se compartirán pronto. ¡Mantente atento!", infoPageTitle:"Acerca & Info", infoPageSub:"Conoce más sobre la app y ponte en contacto.", infoSectionTitle:"Propósito de la App", infoText:"Esta app te da acceso rápido a las mejores ofertas de compra mediante enlaces de afiliado. Nuestro objetivo es simplificar el descubrimiento y reunir las mejores ofertas en un solo lugar.", infoShareText:"¡Comparte las campañas con tus amigos y ahorren juntos!", rateTitle:"Valora la App", rateSub:"Si te gusta nuestra app, ¡danos 5 estrellas en Google Play!", rateBtn:"Valorar en Google Play", contactTitle:"Contacto", copy:"Copiar", importantTitle:"Importante", importantBold:"Mantén la app siempre actualizada.", importantText:"Las ofertas y enlaces se actualizan regularmente.", legalTitle:"Legal", privacy:"Política de Privacidad", terms:"Términos y Condiciones", settingsTitle:"Ajustes", appearance:"Apariencia", darkMode:"Modo Oscuro", language:"Idioma", appBehavior:"Comportamiento de la App", openInMedia:"Abrir en Media", openInApp:"Abrir en App", copied:"¡Copiado!", shareCopied:"¡Enlace copiado! Puedes compartirlo con tus amigos.", explore:"Explorar" },
+    de: { heroBadge:"Globaler Marktplatz", heroTitle1:"Schlauer Sparen,", heroTitle2:"Das Beste Shoppen", heroSub:"Entdecke 25 Abteilungen und über 300 kuratierte Angebote — alle über unsere Affiliate-Links.", featured:"Empfohlen", allCategories:"Alle Abteilungen", expandAll:"Alle öffnen", collapseAll:"Schließen", items:"Links", navHome:"Start", navPromo:"Promo", navInfo:"Info", promoTitle:"Promo-Codes", promoSub:"Exklusive Promo-Codes für Affiliate Marketing. Schau bald wieder vorbei!", promoActive:"Aktive Promo-Codes", promoEmptyTitle:"Demnächst", promoEmptyText:"Promo-Codes werden bald geteilt. Bleib dran!", infoPageTitle:"Über & Info", infoPageSub:"Erfahre mehr über die App und kontaktiere uns.", infoSectionTitle:"Zweck der App", infoText:"Diese App bietet schnellen Zugriff auf die besten Shopping-Angebote über Affiliate-Links. Unser Ziel ist es, die Entdeckung zu vereinfachen und die besten Angebote an einem Ort zu bündeln.", infoShareText:"Teile Kampagnen mit deinen Freunden und spart gemeinsam!", rateTitle:"App Bewerten", rateSub:"Wenn dir unsere App gefällt, gib uns 5 Sterne auf Google Play!", rateBtn:"Auf Google Play Bewerten", contactTitle:"Kontakt", copy:"Kopieren", importantTitle:"Wichtig", importantBold:"Halte die App immer aktuell.", importantText:"Angebote und Links werden regelmäßig aktualisiert.", legalTitle:"Rechtliches", privacy:"Datenschutzrichtlinie", terms:"AGB", settingsTitle:"Einstellungen", appearance:"Erscheinungsbild", darkMode:"Dunkelmodus", language:"Sprache", appBehavior:"App-Verhalten", openInMedia:"In Media öffnen", openInApp:"In App öffnen", copied:"Kopiert!", shareCopied:"Link kopiert! Du kannst ihn mit deinen Freunden teilen.", explore:"Entdecken" },
+    fr: { heroBadge:"Marché Mondial", heroTitle1:"Économisez Mieux,", heroTitle2:"Achetez le Meilleur", heroSub:"Explorez 25 rayons et plus de 300 offres sélectionnées — le tout via nos liens d'affiliation.", featured:"En Vedette", allCategories:"Tous les Rayons", expandAll:"Tout Déplier", collapseAll:"Replier", items:"liens", navHome:"Accueil", navPromo:"Promo", navInfo:"Info", promoTitle:"Codes Promotionnels", promoSub:"Codes promo exclusifs pour Affiliate Marketing. Revenez bientôt !", promoActive:"Codes Promo Actifs", promoEmptyTitle:"Bientôt", promoEmptyText:"Les codes promo seront partagés bientôt. Restez à l'écoute !", infoPageTitle:"À Propos & Info", infoPageSub:"En savoir plus sur l'app et nous contacter.", infoSectionTitle:"Objectif de l'App", infoText:"Cette application vous donne un accès rapide aux meilleures offres shopping via des liens d'affiliation. Notre objectif est de simplifier la découverte et de regrouper les meilleures offres en un seul endroit.", infoShareText:"Partagez les campagnes avec vos amis et économisez ensemble !", rateTitle:"Noter l'App", rateSub:"Si vous aimez notre app, donnez-nous 5 étoiles sur Google Play !", rateBtn:"Noter sur Google Play", contactTitle:"Contact", copy:"Copier", importantTitle:"Important", importantBold:"Gardez l'app toujours à jour.", importantText:"Les offres et les liens sont régulièrement mis à jour.", legalTitle:"Mentions Légales", privacy:"Politique de Confidentialité", terms:"Conditions d'Utilisation", settingsTitle:"Paramètres", appearance:"Apparence", darkMode:"Mode Sombre", language:"Langue", appBehavior:"Comportement de l'App", openInMedia:"Ouvrir dans Média", openInApp:"Ouvrir dans l'App", copied:"Copié !", shareCopied:"Lien copié ! Vous pouvez le partager avec vos amis.", explore:"Explorer" },
+    it: { heroBadge:"Marketplace Globale", heroTitle1:"Risparmia Meglio,", heroTitle2:"Acquista il Meglio", heroSub:"Esplora 25 reparti e oltre 300 offerte selezionate — tutte tramite i nostri link di affiliazione.", featured:"In Evidenza", allCategories:"Tutti i Reparti", expandAll:"Espandi Tutto", collapseAll:"Comprimi", items:"link", navHome:"Home", navPromo:"Promo", navInfo:"Info", promoTitle:"Codici Promozionali", promoSub:"Codici promo esclusivi per Affiliate Marketing. Torna presto!", promoActive:"Codici Promo Attivi", promoEmptyTitle:"Presto", promoEmptyText:"I codici promo saranno condivisi presto. Resta sintonizzato!", infoPageTitle:"Informazioni & Info", infoPageSub:"Scopri di più sull'app e contattaci.", infoSectionTitle:"Scopo dell'App", infoText:"Questa app offre un accesso rapido alle migliori offerte di acquisto tramite link di affiliazione. Il nostro obiettivo è semplificare la scoperta e riunire le migliori offerte in un unico posto.", infoShareText:"Condividi le campagne con i tuoi amici e risparmiate insieme!", rateTitle:"Valuta l'App", rateSub:"Se ti piace la nostra app, dacci 5 stelle su Google Play!", rateBtn:"Valuta su Google Play", contactTitle:"Contatti", copy:"Copia", importantTitle:"Importante", importantBold:"Mantieni l'app sempre aggiornata.", importantText:"Le offerte e i link vengono aggiornati regolarmente.", legalTitle:"Legale", privacy:"Informativa sulla Privacy", terms:"Termini e Condizioni", settingsTitle:"Impostazioni", appearance:"Aspetto", darkMode:"Modalità Scura", language:"Lingua", appBehavior:"Comportamento App", openInMedia:"Apri in Media", openInApp:"Apri in App", copied:"Copiato!", shareCopied:"Link copiato! Puoi condividerlo con i tuoi amici.", explore:"Esplora" },
+    pt: { heroBadge:"Marketplace Global", heroTitle1:"Economize Mais,", heroTitle2:"Compre o Melhor", heroSub:"Explore 25 departamentos e mais de 300 ofertas selecionadas — tudo através dos nossos links de afiliado.", featured:"Destaques", allCategories:"Todos os Departamentos", expandAll:"Expandir Tudo", collapseAll:"Recolher", items:"links", navHome:"Início", navPromo:"Promo", navInfo:"Info", promoTitle:"Códigos Promocionais", promoSub:"Códigos promocionais exclusivos para Affiliate Marketing. Volte em breve!", promoActive:"Códigos Promo Ativos", promoEmptyTitle:"Em Breve", promoEmptyText:"Os códigos promocionais serão compartilhados em breve. Fique ligado!", infoPageTitle:"Sobre & Info", infoPageSub:"Saiba mais sobre o app e entre em contato.", infoSectionTitle:"Objetivo do App", infoText:"Este app dá acesso rápido às melhores ofertas de compras por meio de links de afiliado. Nosso objetivo é simplificar a descoberta e reunir as melhores ofertas em um só lugar.", infoShareText:"Compartilhe as campanhas com seus amigos e economizem juntos!", rateTitle:"Avalie o App", rateSub:"Se você gosta do nosso app, nos dê 5 estrelas no Google Play!", rateBtn:"Avaliar no Google Play", contactTitle:"Contato", copy:"Copiar", importantTitle:"Importante", importantBold:"Mantenha o app sempre atualizado.", importantText:"Ofertas e links são atualizados regularmente.", legalTitle:"Legal", privacy:"Política de Privacidade", terms:"Termos e Condições", settingsTitle:"Configurações", appearance:"Aparência", darkMode:"Modo Escuro", language:"Idioma", appBehavior:"Comportamento do App", openInMedia:"Abrir em Mídia", openInApp:"Abrir no App", copied:"Copiado!", shareCopied:"Link copiado! Você pode compartilhá-lo com seus amigos.", explore:"Explorar" },
+    ja: { heroBadge:"グローバルマーケットプレイス", heroTitle1:"賢く節約、", heroTitle2:"ベストを購入", heroSub:"25の部門と300以上の厳選セールを探索 — すべてアフィリエイトリンクで。", featured:"注目", allCategories:"すべての部門", expandAll:"すべて展開", collapseAll:"折りたたむ", items:"リンク", navHome:"ホーム", navPromo:"プロモ", navInfo:"情報", promoTitle:"プロモコード", promoSub:"Affiliate Marketing限定プロモコード。近日公開！", promoActive:"有効なプロモコード", promoEmptyTitle:"近日公開", promoEmptyText:"プロモコードは近日共有されます。お楽しみに！", infoPageTitle:"アプリについて", infoPageSub:"アプリについて詳しく知り、お問い合わせください。", infoSectionTitle:"アプリの目的", infoText:"このアプリは、アフィリエイトリンクを通じて最高のショッピングセールに素早くアクセスできるようにします。私たちの目標は発見を簡素化し、最高のオファーを一か所に集めることです。", infoShareText:"キャンペーンを友達と共有して、一緒に節約しましょう！", rateTitle:"アプリを評価", rateSub:"アプリが気に入ったら、Google Playで5つ星をお願いします！", rateBtn:"Google Playで評価", contactTitle:"お問い合わせ", copy:"コピー", importantTitle:"重要", importantBold:"アプリを常に最新の状態に保ってください。", importantText:"お得情報とリンクは定期的に更新されます。", legalTitle:"法的情報", privacy:"プライバシーポリシー", terms:"利用規約", settingsTitle:"設定", appearance:"外観", darkMode:"ダークモード", language:"言語", appBehavior:"アプリの動作", openInMedia:"メディアで開く", openInApp:"アプリで開く", copied:"コピーしました！", shareCopied:"リンクをコピーしました！友達と共有できます。", explore:"探索" },
+    ko: { heroBadge:"글로벌 마켓플레이스", heroTitle1:"더 스마트한 절약,", heroTitle2:"최고의 쇼핑", heroSub:"25개 부서와 300개 이상의 큐레이션 딜을 탐색하세요 — 모두 제휴 링크로.", featured:"추천", allCategories:"모든 부서", expandAll:"모두 펼치기", collapseAll:"접기", items:"링크", navHome:"홈", navPromo:"프로모", navInfo:"정보", promoTitle:"프로모 코드", promoSub:"Affiliate Marketing 독점 프로모 코드. 곧 다시 확인하세요!", promoActive:"활성 프로모 코드", promoEmptyTitle:"곧 공개", promoEmptyText:"프로모 코드가 곧 공유됩니다. 기대해 주세요!", infoPageTitle:"정보 & 안내", infoPageSub:"앱에 대해 자세히 알아보고 문의하세요.", infoSectionTitle:"앱 목적", infoText:"이 앱은 제휴 링크를 통해 최고의 쇼핑 딜에 빠르게 액세스할 수 있도록 합니다. 우리의 목표는 탐색을 단순화하고 최고의 혜택을 한 곳에 모으는 것입니다.", infoShareText:"친구와 캠페인을 공유하고 함께 절약하세요!", rateTitle:"앱 평가하기", rateSub:"앱이 마음에 드시면 Google Play에서 별 5개를 주세요!", rateBtn:"Google Play에서 평가", contactTitle:"연락처", copy:"복사", importantTitle:"중요", importantBold:"앱을 항상 최신 상태로 유지하세요.", importantText:"할인 및 링크는 정기적으로 업데이트됩니다.", legalTitle:"법적 고지", privacy:"개인정보 처리방침", terms:"이용약관", settingsTitle:"설정", appearance:"화면", darkMode:"다크 모드", language:"언어", appBehavior:"앱 동작", openInMedia:"미디어에서 열기", openInApp:"앱에서 열기", copied:"복사됨!", shareCopied:"링크가 복사되었습니다! 친구들과 공유할 수 있습니다.", explore:"탐색" },
+    zh: { heroBadge:"全球市场", heroTitle1:"更聪明地省钱，", heroTitle2:"买最好的", heroSub:"探索25个部门和300多个精选优惠 — 全部通过我们的联盟链接。", featured:"精选", allCategories:"所有部门", expandAll:"全部展开", collapseAll:"收起", items:"个链接", navHome:"首页", navPromo:"优惠", navInfo:"信息", promoTitle:"优惠码", promoSub:"Affiliate Marketing专属优惠码。敬请期待！", promoActive:"有效优惠码", promoEmptyTitle:"即将推出", promoEmptyText:"优惠码即将分享。敬请关注！", infoPageTitle:"关于 & 信息", infoPageSub:"了解更多关于应用的信息并联系我们。", infoSectionTitle:"应用目的", infoText:"此应用通过联盟链接让您快速访问最佳购物优惠。我们的目标是简化发现，并将最佳优惠集中在一个地方。", infoShareText:"与朋友分享活动，一起节省！", rateTitle:"为应用评分", rateSub:"如果您喜欢我们的应用，请在 Google Play 上给我们 5 星！", rateBtn:"在 Google Play 上评分", contactTitle:"联系", copy:"复制", importantTitle:"重要", importantBold:"请始终保持应用为最新版本。", importantText:"优惠和链接会定期更新。", legalTitle:"法律", privacy:"隐私政策", terms:"条款和条件", settingsTitle:"设置", appearance:"外观", darkMode:"深色模式", language:"语言", appBehavior:"应用行为", openInMedia:"在媒体中打开", openInApp:"在应用中打开", copied:"已复制！", shareCopied:"链接已复制！您可以与朋友分享。", explore:"探索" }
+  };
+
+  /* Walmart ismi SADECE yasal metinlerde geçer */
+  var PRIVACY = {
+    en: "<p><strong>Privacy Policy</strong></p><p>Daa Studio built this Affiliate Marketing app as a free app. This SERVICE is provided by Daa Studio at no cost and is intended for use as is.</p><p><strong>Affiliate Disclosure:</strong> This app is an independent affiliate marketing application. It contains affiliate links to Walmart Inc. and other retailers. When you click these links and make a purchase, we may earn a commission at no extra cost to you. This app is not directly affiliated with, endorsed by, or sponsored by Walmart Inc. All product names, logos, and brands are property of their respective owners, including Walmart Inc.</p><p>This page informs visitors regarding our policies with the collection, use, and disclosure of Personal Information. If you choose to use our Service, you agree to the collection and use of information in relation to this policy. We will not use or share your information with anyone except as described in this Privacy Policy.</p><h4>Information Collection and Use</h4><p>For a better experience, we may require you to provide certain personally identifiable information. The information we request is retained on your device and is not collected by us in any way.</p><p>The app uses third-party services that may collect information used to identify you: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><h4>Log Data</h4><p>Whenever you use our Service, in case of an error we collect data and information (through third-party products) called Log Data. This may include your IP address, device name, OS version, app configuration, time and date of use, and other statistics.</p><h4>Cookies</h4><p>The app may use third-party code and libraries that use cookies to collect information and improve services. You can accept or refuse these cookies.</p><h4>Service Providers</h4><p>We may employ third-party companies to facilitate our Service, provide it on our behalf, perform related services, or assist in analyzing usage. They have access to Personal Information to perform tasks on our behalf and are obligated not to disclose or use it for other purposes.</p><h4>Security</h4><p>The app maker is not responsible for any liability and damages. All responsibility belongs to the user. We value your trust and strive to use commercially acceptable means to protect your Personal Information, but no method of transmission or storage is 100% secure.</p><h4>Links to Other Sites</h4><p>This Service may contain links to other sites, including Walmart Inc. If you click a third-party link, you will be directed to that site. We strongly advise you to review their Privacy Policy.</p><h4>Children's Privacy</h4><p>These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13.</p><h4>Changes to This Privacy Policy</h4><p>We may update our Privacy Policy from time to time. You are advised to review this page periodically. This policy is effective as of 2026.</p><h4>Contact Us</h4><p>If you have questions or suggestions, contact us at daastudio42@gmail.com.</p>",
+    tr: "<p><strong>Gizlilik Politikası</strong></p><p>Daa Studio, bu Affiliate Marketing uygulamasını ücretsiz bir uygulama olarak geliştirmiştir. Bu HİZMET, Daa Studio tarafından ücretsiz olarak sunulmaktadır ve olduğu gibi kullanılması amaçlanmıştır.</p><p><strong>Ortaklık Beyanı:</strong> Bu uygulama bağımsız bir affiliate marketing uygulamasıdır. Walmart Inc. ve diğer perakendecilere ait ortaklık (affiliate) bağlantıları içerir. Bu bağlantılara tıklayıp alışveriş yaptığınızda, sizin için ek bir maliyet oluşturmadan komisyon kazanabiliriz. Bu uygulama Walmart Inc. ile doğrudan bağlantılı, onaylanmış veya sponsorlu değildir. Walmart Inc. dahil tüm ürün isimleri, logolar ve markalar ilgili sahiplerinin mülkiyetindedir.</p><p>Bu sayfa, ziyaretçileri Kişisel Bilgilerin toplanması, kullanılması ve ifşa edilmesiyle ilgili politikalarımız hakkında bilgilendirir. Hizmetimizi kullanmayı seçerseniz, bu politikayla ilgili bilgilerin toplanmasına ve kullanılmasına onay vermiş olursunuz.</p><h4>Bilgi Toplama ve Kullanımı</h4><p>Daha iyi bir deneyim için sizden belirli kişisel bilgiler sağlamanızı isteyebiliriz. Talep ettiğimiz bilgiler cihazınızda saklanır ve tarafımızca toplanmaz.</p><p>Uygulama, sizi tanımlamak için bilgi toplayabilecek üçüncü taraf hizmetleri kullanır: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><h4>Günlük Verileri</h4><p>Hizmetimizi kullandığınızda, bir hata durumunda Günlük Verileri toplanır. Bu veriler IP adresinizi, cihaz adınızı, işletim sistemi sürümünü, kullanım tarih ve saatinizi ve diğer istatistikleri içerebilir.</p><h4>Çerezler</h4><p>Uygulama, bilgi toplamak ve hizmetleri geliştirmek için çerez kullanan üçüncü taraf kod ve kitaplıkları kullanabilir. Bu çerezleri kabul edebilir veya reddedebilirsiniz.</p><h4>Hizmet Sağlayıcılar</h4><p>Hizmetimizi kolaylaştırmak için üçüncü taraf şirketler kullanabiliriz. Bu taraflar, kendilerine verilen görevleri yerine getirmek için Kişisel Bilgilerinize erişebilir ve başka amaçla kullanmamakla yükümlüdür.</p><h4>Güvenlik</h4><p>Uygulama yapımcısı hiçbir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir. Kişisel Bilgilerinizi korumak için ticari olarak kabul edilebilir yöntemler kullanmaya çalışıyoruz, ancak hiçbir iletim veya depolama yöntemi %100 güvenli değildir.</p><h4>Diğer Sitelere Bağlantılar</h4><p>Bu Hizmet, Walmart Inc. dahil diğer sitelere bağlantılar içerebilir. Üçüncü taraf bir bağlantıya tıklarsanız o siteye yönlendirilirsiniz. Gizlilik Politikalarını incelemenizi öneririz.</p><h4>Çocukların Gizliliği</h4><p>Bu Hizmetler 13 yaşın altındaki hiç kimseye hitap etmez. 13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamıyoruz.</p><h4>Değişiklikler</h4><p>Gizlilik Politikamızı zaman zaman güncelleyebiliriz. Bu sayfayı periyodik olarak incelemeniz önerilir. Bu politika 2026 tarihinden itibaren geçerlidir.</p><h4>Bize Ulaşın</h4><p>Sorularınız için daastudio42@gmail.com adresinden bizimle iletişime geçin.</p>"
+  };
+  var TERMS = {
+    en: "<p><strong>Terms & Conditions</strong></p><p>By downloading or using the app, these terms automatically apply to you. The app maker is not responsible for any liability and damages. All responsibility belongs to the user.</p><p><strong>Affiliate Disclosure:</strong> This app is an independent affiliate marketing platform. It displays affiliate links to Walmart Inc. and other retailers. Prices, availability and promotions shown on the linked sites may change at any time. This app is not owned, operated or endorsed by Walmart Inc. All trademarks, including Walmart Inc. trademarks, copyright, database rights and other intellectual property rights belong to their respective owners.</p><p>You may not copy, modify, or extract the source code of the app, or translate it into other languages, or make derivative versions. All intellectual property rights related to the app itself belong to Daa Studio.</p><p>Daa Studio is committed to ensuring the app is useful and efficient. We reserve the right to make changes or charge for services at any time. We will never charge you without clearly explaining what you are paying for.</p><p>The app stores and processes personal data you have provided in order to provide our Service. It's your responsibility to keep your phone and app access secure. We recommend not jailbreaking or rooting your phone.</p><p>The app uses third-party services that declare their own Terms and Conditions: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><p>Certain functions require an active internet connection. Daa Studio cannot take responsibility if the app does not work at full functionality due to lack of Wi-Fi or data allowance.</p><p>Daa Studio accepts no liability for any loss, direct or indirect, you experience as a result of relying wholly on this functionality of the app, including purchases made through links to Walmart Inc. or other retailers.</p><p>We may update the app. You promise to always accept updates when offered. We may also stop providing the app and terminate use at any time.</p><h4>Changes to These Terms</h4><p>We may update our Terms from time to time. You are advised to review this page periodically. These terms are effective as of 2026.</p><h4>Contact Us</h4><p>If you have questions, contact us at daastudio42@gmail.com.</p>",
+    tr: "<p><strong>Kullanım Şartları</strong></p><p>Uygulamayı indirerek veya kullanarak, bu şartlar otomatik olarak sizin için geçerli olur. Uygulama yapımcısı hiçbir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir.</p><p><strong>Ortaklık Beyanı:</strong> Bu uygulama bağımsız bir affiliate marketing platformudur. Walmart Inc. ve diğer perakendecilere ait ortaklık bağlantıları görüntüler. Bağlantılı sitelerde gösterilen fiyatlar, stok durumu ve promosyonlar herhangi bir zamanda değişebilir. Bu uygulama Walmart Inc. tarafından sahiplenilmemekte, işletilmemekte veya onaylanmamaktadır. Walmart Inc. ticari markaları dahil tüm ticari markalar, telif hakları, veritabanı hakları ve diğer fikri mülkiyet hakları ilgili sahiplerine aittir.</p><p>Uygulamayı kopyalama, değiştirme, kaynak kodunu çıkarma, başka dillere çevirme veya türev sürümler oluşturma izniniz yoktur. Uygulamanın kendisiyle ilgili tüm fikri mülkiyet hakları Daa Studio'ya aittir.</p><p>Daa Studio, uygulamanın kullanışlı ve verimli olmasını sağlamayı taahhüt eder. Herhangi bir zamanda değişiklik yapma veya hizmetleri için ücret alma hakkımızı saklı tutarız. Ne için ödeme yaptığınızı açıkça belirtmeden asla ücret almayız.</p><p>Uygulama, Hizmetimizi sağlamak için bize sağladığınız kişisel verileri saklar ve işler. Telefonunuzu ve uygulamaya erişimi güvende tutmak sizin sorumluluğunuzdadır. Telefonunuzu jailbreak veya root yapmamanızı öneririz.</p><p>Uygulama, kendi Kullanım Şartlarını beyan eden üçüncü taraf hizmetleri kullanır: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><p>Belirli işlevler aktif bir internet bağlantısı gerektirir. Wi-Fi veya veri ödeneği eksikliği nedeniyle uygulamanın tam işlevsellikte çalışmamasından Daa Studio sorumlu tutulamaz.</p><p>Daa Studio, Walmart Inc. veya diğer perakendecilere ait bağlantılar üzerinden yapılan alışverişler de dahil olmak üzere, uygulamanın bu işlevselliğine tamamen güvenmeniz sonucunda yaşadığınız doğrudan veya dolaylı herhangi bir kayıp için sorumluluk kabul etmez.</p><p>Uygulamayı güncelleyebiliriz. Size sunulduğunda güncellemeleri kabul etmeyi taahhüt edersiniz. Uygulamayı sağlamayı durdurabilir ve kullanımı sonlandırabiliriz.</p><h4>Değişiklikler</h4><p>Kullanım Şartlarımızı zaman zaman güncelleyebiliriz. Bu sayfayı periyodik olarak incelemeniz önerilir. Bu şartlar 2026 yılından itibaren geçerlidir.</p><h4>Bize Ulaşın</h4><p>Sorularınız için daastudio42@gmail.com adresinden bizimle iletişime geçin.</p>"
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function openPlayStore() { window.location.href = PLAY_URL; }
+
+  var currentLang = "en";
+  try {
+    var savedLang = localStorage.getItem("lang");
+    if (savedLang && I18N[savedLang]) currentLang = savedLang;
+  } catch(e) {}
+
+  var appMode = false;
+  try {
+    var savedMode = localStorage.getItem("appMode");
+    if (savedMode !== null) appMode = savedMode === "true";
+  } catch(e) {}
+
+  var openState = {}; // akordeon açık/kapalı durumu (dil değişince korunur)
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var sw = $("themeSwitch");
+    if (sw) sw.classList.toggle("on", theme === "dark");
+    try { localStorage.setItem("theme", theme); } catch(e) {}
+  }
+
+  function applyAppMode(mode, sendMessage) {
+    appMode = mode;
+    var sw = $("appModeSwitch");
+    var label = $("appModeLabel");
+    if (sw) sw.classList.toggle("on", mode);
+    if (label) label.textContent = mode ? t("openInApp") : t("openInMedia");
+    try { localStorage.setItem("appMode", String(mode)); } catch(e) {}
+    if (sendMessage && window.AppInventor) {
+      window.AppInventor.setWebViewString(mode ? "webview_acik" : "webview_kapali");
+    }
+  }
+
+  function t(key) {
+    var dict = I18N[currentLang] || I18N.en;
+    if (dict[key] !== undefined) return dict[key];
+    if (I18N.en[key] !== undefined) return I18N.en[key];
+    return key;
+  }
+  function groupName(key) {
+    var g = (GRP[currentLang] && GRP[currentLang][key]) || (GRP.en && GRP.en[key]) || key;
+    return g;
+  }
+
+  /* ===== AKORDEON RENDER ===== */
+  function renderAccordion() {
+    var list = $("accList");
+    if (!list) return;
+    list.innerHTML = "";
+
+    GROUPS.forEach(function(grp){
+      var item = document.createElement("div");
+      item.className = "acc-item" + (openState[grp.key] ? " open" : "");
+      item.id = "acc-" + grp.key;
+
+      var head = document.createElement("button");
+      head.type = "button";
+      head.className = "acc-head";
+      head.innerHTML =
+        '<div class="acc-ico">' + grp.icon + '</div>' +
+        '<div class="acc-body-wrap">' +
+          '<div class="acc-name">' + groupName(grp.key) + '</div>' +
+          '<div class="acc-sub">' + t("explore") + '</div>' +
+        '</div>' +
+        '<span class="acc-count">' + grp.items.length + '</span>' +
+        '<span class="acc-chevron">▼</span>';
+
+      var panel = document.createElement("div");
+      panel.className = "acc-panel";
+
+      grp.items.forEach(function(it){
+        var row = document.createElement("div");
+        row.style.display = "flex";
+        row.style.alignItems = "center";
+        row.style.borderTop = "1px solid var(--border)";
+
+        var a = document.createElement("a");
+        a.className = "sub-link";
+        a.style.flex = "1";
+        a.style.borderTop = "none";
+        a.href = it[1];
+        a.target = "_self";
+        a.rel = "noopener noreferrer";
+        a.innerHTML = '<span class="sub-bullet"></span><span class="sub-name">' + it[0] + '</span><span class="sub-go">↗</span>';
+
+        var share = document.createElement("button");
+        share.type = "button";
+        share.className = "sub-share";
+        share.style.marginRight = "10px";
+        share.textContent = "📤";
+        share.setAttribute("aria-label", "Share");
+        share.addEventListener("click", function(e){
+          e.preventDefault(); e.stopPropagation();
+          copyToClipboard(it[1], function(){ showToast(t("shareCopied")); });
+        });
+
+        row.appendChild(a);
+        row.appendChild(share);
+        panel.appendChild(row);
+      });
+
+      head.addEventListener("click", function(){ toggleAcc(grp.key); });
+      item.appendChild(head);
+      item.appendChild(panel);
+      list.appendChild(item);
+
+      if (openState[grp.key]) panel.style.maxHeight = panel.scrollHeight + "px";
+    });
+
+    var total = 0;
+    GROUPS.forEach(function(g){ total += g.items.length; });
+    $("catCount").textContent = total + " " + t("items");
+  }
+
+  function toggleAcc(key) {
+    var item = $("acc-" + key);
+    if (!item) return;
+    var panel = item.querySelector(".acc-panel");
+    if (openState[key]) {
+      openState[key] = false;
+      panel.style.maxHeight = "0px";
+      item.classList.remove("open");
+    } else {
+      openState[key] = true;
+      item.classList.add("open");
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    }
+  }
+
+  function openAcc(key, scroll) {
+    if (!openState[key]) toggleAcc(key);
+    if (scroll !== false) {
+      var item = $("acc-" + key);
+      if (item) setTimeout(function(){ item.scrollIntoView({ behavior:"smooth", block:"start" }); }, 120);
+    }
+  }
+
+  $("expandAllBtn").addEventListener("click", function(){
+    GROUPS.forEach(function(g){ if (!openState[g.key]) openState[g.key] = true; });
+    renderAccordion();
+  });
+  $("collapseAllBtn").addEventListener("click", function(){
+    openState = {};
+    renderAccordion();
+  });
+
+  function renderQuickAndFeatured() {
+    var quickStrip = $("quickStrip");
+    var featGrid = $("featuredGrid");
+    quickStrip.innerHTML = "";
+    featGrid.innerHTML = "";
+
+    GROUPS.forEach(function(grp){
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "quick-chip";
+      chip.innerHTML = '<span class="qi">' + grp.icon + '</span><span>' + groupName(grp.key) + '</span>';
+      chip.addEventListener("click", function(){ openAcc(grp.key); });
+      quickStrip.appendChild(chip);
+    });
+
+    GROUPS.slice(0, 8).forEach(function(grp){
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "feat-card";
+      card.innerHTML =
+        '<div class="feat-icon">' + grp.icon + '</div>' +
+        '<div class="feat-name">' + groupName(grp.key) + '</div>' +
+        '<div class="feat-go">' + t("explore") + ' ↗</div>';
+      card.addEventListener("click", function(){ openAcc(grp.key); });
+      featGrid.appendChild(card);
+    });
+  }
+
+  function renderPromoList() {
+    var list = $("promoList");
+    if (!list) return;
+    list.innerHTML = "";
+    var empty = document.createElement("div");
+    empty.className = "promo-empty";
+    empty.innerHTML =
+      '<div class="pe-icon">🎟️</div>' +
+      '<h3>' + t("promoEmptyTitle") + '</h3>' +
+      '<p>' + t("promoEmptyText") + '</p>';
+    list.appendChild(empty);
+  }
+
+  var stars = Array.prototype.slice.call(document.querySelectorAll("#stars .star"));
+  function paintStars(v) {
+    stars.forEach(function(s){ s.classList.toggle("lit", parseInt(s.getAttribute("data-v"), 10) <= v); });
+  }
+  stars.forEach(function(star){
+    var v = parseInt(star.getAttribute("data-v"), 10);
+    star.addEventListener("mouseenter", function(){
+      stars.forEach(function(s){ s.classList.toggle("hovered", parseInt(s.getAttribute("data-v"), 10) <= v); });
+    });
+    star.addEventListener("mouseleave", function(){ stars.forEach(function(s){ s.classList.remove("hovered"); }); });
+    star.addEventListener("click", function(){ paintStars(v); setTimeout(openPlayStore, 280); });
+  });
+  $("rateBtn").addEventListener("click", function(e){ e.preventDefault(); openPlayStore(); });
+
+  function copyToClipboard(text, cb) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(cb).catch(function(){ fbCopy(text, cb); });
+    } else { fbCopy(text, cb); }
+  }
+  function fbCopy(text, cb) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+  var toast = $("toast");
+  function showToast(msg) {
+    if (msg) toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function(){ toast.classList.remove("show"); }, 2000);
+  }
+  $("copyBtn").addEventListener("click", function(){
+    var btn = this;
+    copyToClipboard("daastudio42@gmail.com", function(){
+      btn.classList.add("copied");
+      showToast(t("copied"));
+      setTimeout(function(){ btn.classList.remove("copied"); }, 1800);
+    });
+  });
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "en";
+    currentLang = lang;
+    try { localStorage.setItem("lang", lang); } catch(e) {}
+
+    document.querySelectorAll(".lang-btn").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
+    });
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      var val = t(k);
+      if (val !== undefined) el.textContent = val;
+    });
+
+    $("toast").textContent = t("copied");
+    $("privacyBody").innerHTML = PRIVACY[currentLang] || PRIVACY.en;
+    $("termsBody").innerHTML = TERMS[currentLang] || TERMS.en;
+
+    var label = $("appModeLabel");
+    if (label) label.textContent = appMode ? t("openInApp") : t("openInMedia");
+
+    renderQuickAndFeatured();
+    renderAccordion();
+    renderPromoList();
+  }
+
+  var langGrid = $("langGrid");
+  LANGS.forEach(function(L){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lang-btn";
+    b.setAttribute("data-lang", L.code);
+    b.innerHTML = '<span class="flag">' + L.flag + '</span><span>' + L.label + '</span>';
+    b.addEventListener("click", function(){ applyLang(L.code); });
+    langGrid.appendChild(b);
+  });
+
+  $("themeSwitch").addEventListener("click", function(){
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  $("appModeSwitch").addEventListener("click", function(){
+    applyAppMode(!appMode, true);
+  });
+  applyTheme(localStorage.getItem("theme") || "dark");
+
+  function openModal(name) {
+    var el = $(name + "Modal");
+    if (el) el.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(name) {
+    var el = $(name + "Modal");
+    if (el) el.classList.remove("open");
+    if (!document.querySelector(".modal-ov.open")) document.body.style.overflow = "";
+  }
+  $("settingsBtn").addEventListener("click", function(){ openModal("settings"); });
+  document.querySelectorAll("[data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ closeModal(b.getAttribute("data-close")); });
+  });
+  document.querySelectorAll(".legal-btn").forEach(function(b){
+    b.addEventListener("click", function(){ openModal(b.getAttribute("data-modal")); });
+  });
+  document.querySelectorAll(".modal-ov").forEach(function(ov){
+    ov.addEventListener("click", function(e){
+      if (e.target === ov) { ov.classList.remove("open"); if (!document.querySelector(".modal-ov.open")) document.body.style.overflow = ""; }
+    });
+  });
+
+  var pages = { home: "page-home", promo: "page-promo", info: "page-info" };
+  function showPage(name) {
+    if (!pages[name]) name = "home";
+    Object.keys(pages).forEach(function(k){
+      var el = $(pages[k]);
+      if (el) el.classList.toggle("active", k === name);
+    });
+    document.querySelectorAll(".nav-btn").forEach(function(n){
+      n.classList.toggle("active", n.getAttribute("data-page") === name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".nav-btn[data-page]").forEach(function(item){
+    item.addEventListener("click", function(){ showPage(item.getAttribute("data-page")); });
+  });
+
+  applyLang(currentLang);
+  applyAppMode(appMode, false);
+})();
+</script>
+</body>
+</html>
