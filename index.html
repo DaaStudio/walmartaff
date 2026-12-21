@@ -51,9 +51,7 @@
     background: linear-gradient(135deg, var(--brand), #60a5fa); box-shadow: 0 6px 18px rgba(37,99,235,0.4);
     display: flex; align-items: center; justify-content: center;
   }
-  .brand-mark img {
-    width: 100%; height: 100%; object-fit: cover; border-radius: 12px;
-  }
+  .brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
   .brand-title { font-size:.95rem; font-weight:800; letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.15; }
   .brand-title b { color: var(--brand2); }
 
@@ -113,7 +111,6 @@
   .feat-name { font-size:.84rem; font-weight:800; line-height:1.25; }
   .feat-go { font-size:.7rem; font-weight:800; color: var(--brand2); display:flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:.05em; }
 
-  /* ===== AKORDEON ===== */
   .acc-list { display:flex; flex-direction:column; gap:10px; }
   .acc-item { border:1px solid var(--border); border-radius:16px; background: var(--card); overflow:hidden; transition: border-color .2s ease, box-shadow .2s ease; }
   .acc-item.open { border-color: rgba(37,99,235,0.5); box-shadow: 0 10px 26px var(--shadow); }
@@ -397,16 +394,23 @@
   "use strict";
 
   var APP_ID = "com.DaaStudio.WalmartAffiliate";
-  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.DaaStudio.WalmartAffiliate";
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=" + APP_ID;
   var P = "https://goto.walmart.com/c/3678565/565706/9383?veh=aff&sourceid=imp_000011112222333344&u=";
 
+  /* ============================================================
+     OY VERME — App Inventor WebView'da market:// doğrudan AÇILMAZ
+     (net::ERR_UNKNOWN_URL_SCHEME hatası verir).
+     Bu yüzden App Inventor'a "OPEN_PLAY_STORE" mesajı gönderiyoruz.
+     App Inventor tarafında: Web1.WebViewStringChanged ->
+     value = "OPEN_PLAY_STORE" ise -> OpenWebPage1.OpenWebPage("market://details?id=com.DaaStudio.WalmartAffiliate")
+     App Inventor YOKSA (normal tarayıcı) -> https:// linkine gider.
+     ============================================================ */
   function openPlayStore() {
-    // 1. Önce cihazdaki Google Play uygulamasını doğrudan açmayı dene
-    window.location.href = "market://details?id=" + APP_ID;
-    // 2. Eğer Play Store uygulaması yoksa veya WebView engellerse, 500ms sonra otomatik olarak https linkine yönlendir
-    setTimeout(function() {
+    if (window.AppInventor && typeof window.AppInventor.setWebViewString === "function") {
+      window.AppInventor.setWebViewString("OPEN_PLAY_STORE");
+    } else {
       window.location.href = PLAY_URL;
-    }, 500);
+    }
   }
 
   /* ============================================================
