@@ -47,9 +47,12 @@
   }
   .brand { display:flex; align-items:center; gap:10px; min-width:0; }
   .brand-mark {
-    width:38px; height:38px; border-radius:12px; flex-shrink:0; display:grid; place-items:center; 
-    background: linear-gradient(135deg, var(--brand), #60a5fa); box-shadow: 0 6px 18px rgba(37,99,235,0.4); 
-    overflow: hidden; padding: 4px; box-sizing: border-box;
+    width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; 
+    background: transparent; 
+    box-shadow: none; 
+    overflow: hidden; 
+    padding: 2px; 
+    box-sizing: border-box;
   }
   .brand-mark img {
     width: 100%; height: 100%; object-fit: contain; display: block;
@@ -399,10 +402,6 @@
   var PLAY_URL = "https://play.google.com/store/apps/details?id=com.DaaStudio.WalmartAffiliate";
   var P = "https://goto.walmart.com/c/3678565/565706/9383?veh=aff&sourceid=imp_000011112222333344&u=";
 
-  /* ============================================================
-     TÜM EXCEL VERİSİ — hiçbir satır/link atlanmadı.
-     Görünen metinlerde marka adı geçmez (politika gereği).
-     ============================================================ */
   var GROUPS = [
     { key: "savings", icon: "🏷️", items: [
       ["Shop All Savings", P+"https%3A%2F%2Fwww.walmart.com%2Fshop%2Fsavings"],
@@ -819,7 +818,6 @@
     { code: "zh", label: "中文", flag: "🇨🇳" }
   ];
 
-  /* Ana kategori (grup) isimleri — 10 dilde */
   var GRP = {
     en: { savings:"Savings & Featured Shops", grocery:"Grocery", home:"Home, Furniture & Appliances", patio:"Patio & Garden", improvement:"Home Improvement", clothing:"Clothing, Shoes & Accessories", toys:"Toys", baby:"Baby & Kids", videogames:"Video Games", electronics:"Electronics", pharmacy:"Pharmacy, Health & Wellness", personalcare:"Personal Care", beauty:"Beauty", auto:"Auto & Tires", household:"Household Essentials", sports:"Sports & Outdoors", pets:"Pets", school:"School & Office Supplies", arts:"Arts, Crafts, Sewing & Party Supplies", movies:"Movies & TV", music:"Music & Vinyl", books:"Books", seasonal:"Seasonal & Celebrations", giftcards:"Gift Cards", services:"Featured Services" },
     tr: { savings:"Tasarruflar & Öne Çıkan Mağazalar", grocery:"Market & Gıda", home:"Ev, Mobilya & Beyaz Eşya", patio:"Bahçe & Peyzaj", improvement:"Ev Geliştirme", clothing:"Giyim, Ayakkabı & Aksesuar", toys:"Oyuncak", baby:"Bebek & Çocuk", videogames:"Video Oyunları", electronics:"Elektronik", pharmacy:"Eczane, Sağlık & Zindelik", personalcare:"Kişisel Bakım", beauty:"Güzellik", auto:"Oto & Lastik", household:"Temel Ev Ürünleri", sports:"Spor & Açık Hava", pets:"Evcil Hayvanlar", school:"Okul & Ofis Malzemeleri", arts:"Sanat, El İşi, Dikiş & Parti", movies:"Film & Dizi", music:"Müzik & Plak", books:"Kitaplar", seasonal:"Mevsimsel & Kutlamalar", giftcards:"Hediye Kartları", services:"Öne Çıkan Hizmetler" },
@@ -846,7 +844,6 @@
     zh: { heroBadge:"全球市场", heroTitle1:"更聪明地省钱，", heroTitle2:"买最好的", heroSub:"探索25个部门和300多个精选优惠 — 全部通过我们的联盟链接。", featured:"精选", allCategories:"所有部门", expandAll:"全部展开", collapseAll:"收起", items:"个链接", navHome:"首页", navPromo:"优惠", navInfo:"信息", promoTitle:"优惠码", promoSub:"Affiliate Marketing专属优惠码。敬请期待！", promoActive:"有效优惠码", promoEmptyTitle:"即将推出", promoEmptyText:"优惠码即将分享。敬请关注！", infoPageTitle:"关于 & 信息", infoPageSub:"了解更多关于应用的信息并联系我们。", infoSectionTitle:"应用目的", infoText:"此应用通过联盟链接让您快速访问最佳购物优惠。我们的目标是简化发现，并将最佳优惠集中在一个地方。", infoShareText:"与朋友分享活动，一起节省！", rateTitle:"为应用评分", rateSub:"如果您喜欢我们的应用，请在 Google Play 上给我们 5 星！", rateBtn:"在 Google Play 上评分", contactTitle:"联系", copy:"复制", importantTitle:"重要", importantBold:"请始终保持应用为最新版本。", importantText:"优惠和链接会定期更新。", legalTitle:"法律", privacy:"隐私政策", terms:"条款和条件", settingsTitle:"设置", appearance:"外观", darkMode:"深色模式", language:"语言", appBehavior:"应用行为", openInMedia:"在媒体中打开", openInApp:"在应用中打开", copied:"已复制！", shareCopied:"链接已复制！您可以与朋友分享。", explore:"探索" }
   };
 
-  /* Walmart ismi SADECE yasal metinlerde geçer */
   var PRIVACY = {
     en: "<p><strong>Privacy Policy</strong></p><p>Daa Studio built this Affiliate Marketing app as a free app. This SERVICE is provided by Daa Studio at no cost and is intended for use as is.</p><p><strong>Affiliate Disclosure:</strong> This app is an independent affiliate marketing application. It contains affiliate links to Walmart Inc. and other retailers. When you click these links and make a purchase, we may earn a commission at no extra cost to you. This app is not directly affiliated with, endorsed by, or sponsored by Walmart Inc. All product names, logos, and brands are property of their respective owners, including Walmart Inc.</p><p>This page informs visitors regarding our policies with the collection, use, and disclosure of Personal Information. If you choose to use our Service, you agree to the collection and use of information in relation to this policy. We will not use or share your information with anyone except as described in this Privacy Policy.</p><h4>Information Collection and Use</h4><p>For a better experience, we may require you to provide certain personally identifiable information. The information we request is retained on your device and is not collected by us in any way.</p><p>The app uses third-party services that may collect information used to identify you: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><h4>Log Data</h4><p>Whenever you use our Service, in case of an error we collect data and information (through third-party products) called Log Data. This may include your IP address, device name, OS version, app configuration, time and date of use, and other statistics.</p><h4>Cookies</h4><p>The app may use third-party code and libraries that use cookies to collect information and improve services. You can accept or refuse these cookies.</p><h4>Service Providers</h4><p>We may employ third-party companies to facilitate our Service, provide it on our behalf, perform related services, or assist in analyzing usage. They have access to Personal Information to perform tasks on our behalf and are obligated not to disclose or use it for other purposes.</p><h4>Security</h4><p>The app maker is not responsible for any liability and damages. All responsibility belongs to the user. We value your trust and strive to use commercially acceptable means to protect your Personal Information, but no method of transmission or storage is 100% secure.</p><h4>Links to Other Sites</h4><p>This Service may contain links to other sites, including Walmart Inc. If you click a third-party link, you will be directed to that site. We strongly advise you to review their Privacy Policy.</p><h4>Children's Privacy</h4><p>These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13.</p><h4>Changes to This Privacy Policy</h4><p>We may update our Privacy Policy from time to time. You are advised to review this page periodically. This policy is effective as of 2026.</p><h4>Contact Us</h4><p>If you have questions or suggestions, contact us at daastudio42@gmail.com.</p>",
     tr: "<p><strong>Gizlilik Politikası</strong></p><p>Daa Studio, bu Affiliate Marketing uygulamasını ücretsiz bir uygulama olarak geliştirmiştir. Bu HİZMET, Daa Studio tarafından ücretsiz olarak sunulmaktadır ve olduğu gibi kullanılması amaçlanmıştır.</p><p><strong>Ortaklık Beyanı:</strong> Bu uygulama bağımsız bir affiliate marketing uygulamasıdır. Walmart Inc. ve diğer perakendecilere ait ortaklık (affiliate) bağlantıları içerir. Bu bağlantılara tıklayıp alışveriş yaptığınızda, sizin için ek bir maliyet oluşturmadan komisyon kazanabiliriz. Bu uygulama Walmart Inc. ile doğrudan bağlantılı, onaylanmış veya sponsorlu değildir. Walmart Inc. dahil tüm ürün isimleri, logolar ve markalar ilgili sahiplerinin mülkiyetindedir.</p><p>Bu sayfa, ziyaretçileri Kişisel Bilgilerin toplanması, kullanılması ve ifşa edilmesiyle ilgili politikalarımız hakkında bilgilendirir. Hizmetimizi kullanmayı seçerseniz, bu politikayla ilgili bilgilerin toplanmasına ve kullanılmasına onay vermiş olursunuz.</p><h4>Bilgi Toplama ve Kullanımı</h4><p>Daha iyi bir deneyim için sizden belirli kişisel bilgiler sağlamanızı isteyebiliriz. Talep ettiğimiz bilgiler cihazınızda saklanır ve tarafımızca toplanmaz.</p><p>Uygulama, sizi tanımlamak için bilgi toplayabilecek üçüncü taraf hizmetleri kullanır: Google Play Services, AdMob, Google Analytics for Firebase, Firebase Crashlytics.</p><h4>Günlük Verileri</h4><p>Hizmetimizi kullandığınızda, bir hata durumunda Günlük Verileri toplanır. Bu veriler IP adresinizi, cihaz adınızı, işletim sistemi sürümünü, kullanım tarih ve saatinizi ve diğer istatistikleri içerebilir.</p><h4>Çerezler</h4><p>Uygulama, bilgi toplamak ve hizmetleri geliştirmek için çerez kullanan üçüncü taraf kod ve kitaplıkları kullanabilir. Bu çerezleri kabul edebilir veya reddedebilirsiniz.</p><h4>Hizmet Sağlayıcılar</h4><p>Hizmetimizi kolaylaştırmak için üçüncü taraf şirketler kullanabiliriz. Bu taraflar, kendilerine verilen görevleri yerine getirmek için Kişisel Bilgilerinize erişebilir ve başka amaçla kullanmamakla yükümlüdür.</p><h4>Güvenlik</h4><p>Uygulama yapımcısı hiçbir sorumluluk ve zarardan sorumlu değildir. Tüm sorumluluk kullanıcıya aittir. Kişisel Bilgilerinizi korumak için ticari olarak kabul edilebilir yöntemler kullanmaya çalışıyoruz, ancak hiçbir iletim veya depolama yöntemi %100 güvenli değildir.</p><h4>Diğer Sitelere Bağlantılar</h4><p>Bu Hizmet, Walmart Inc. dahil diğer sitelere bağlantılar içerebilir. Üçüncü taraf bir bağlantıya tıklarsanız o siteye yönlendirilirsiniz. Gizlilik Politikalarını incelemenizi öneririz.</p><h4>Çocukların Gizliliği</h4><p>Bu Hizmetler 13 yaşın altındaki hiç kimseye hitap etmez. 13 yaşın altındaki çocuklardan bilerek kişisel bilgi toplamıyoruz.</p><h4>Değişiklikler</h4><p>Gizlilik Politikamızı zaman zaman güncelleyebiliriz. Bu sayfayı periyodik olarak incelemeniz önerilir. Bu politika 2026 tarihinden itibaren geçerlidir.</p><h4>Bize Ulaşın</h4><p>Sorularınız için daastudio42@gmail.com adresinden bizimle iletişime geçin.</p>"
@@ -871,7 +868,7 @@
     if (savedMode !== null) appMode = savedMode === "true";
   } catch(e) {}
 
-  var openState = {}; // akordeon açık/kapalı durumu (dil değişince korunur)
+  var openState = {};
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
@@ -903,7 +900,6 @@
     return g;
   }
 
-  /* ===== AKORDEON RENDER ===== */
   function renderAccordion() {
     var list = $("accList");
     if (!list) return;
